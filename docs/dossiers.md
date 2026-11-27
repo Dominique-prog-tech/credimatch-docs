@@ -180,7 +180,7 @@ Onder elke stap staat het blok **Documenten**. Klik erop om het te openen.
 2. Het bestand verschijnt in de lijst. Met de naam downloadt u het. Een pdf of een foto kunt u ook in de browser bekijken.
 3. In het menu **⋯** wijzigt u de omschrijving of verwijdert u het document.
 
-Elk document wordt versleuteld bewaard, en enkel wie dit kantoor mag zien, kan het openen. Bij een dossier dat uit een andere toepassing komt, kunt u de documenten enkel bekijken.
+Elk document wordt versleuteld bewaard, en enkel wie dit kantoor mag zien, kan het openen. Bij een dossier dat uit een andere toepassing komt, kunt u de documenten enkel bekijken. Ook wat die toepassing opliet, staat erbij; enkel zij kan het verwijderen.
 
 !!! warning "Enkel fictieve documenten"
     In de proefomgeving werkt u enkel met fictieve documenten. Echte documenten kunnen pas wanneer de afspraken over persoonsgegevens rond zijn.
@@ -218,7 +218,7 @@ Klik rechts in het dossier op **Dossier exporteren** en daarna op **Downloaden**
 
 Klik rechts in het dossier op **Dossier verwijderen** en bevestig. Het dossier gaat naar de [Prullenbak](prullenbak.md), samen
 met zijn simulaties. Het staat dan niet meer in **Dossiers**, in **Simulaties** of op het dashboard. Met **Herstellen** zet u
-het terug, met zijn simulaties. Een dossier dat uit een ander pakket komt, is hier enkel leesbaar en heeft die knop niet.
+het terug, met zijn simulaties. Een dossier dat uit een ander pakket komt, is hier enkel leesbaar en heeft die knop niet. Zet dat pakket het in de prullenbak, dan kunt u het daar wel terugzetten.
 
 
 ### Een dossier definitief wissen

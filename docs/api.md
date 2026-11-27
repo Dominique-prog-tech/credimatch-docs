@@ -34,6 +34,16 @@ voor een dossier. U krijgt per bank het oordeel, met per regel de reden als code
 | `GET /api/v1/woordenlijst` | Alle gegevens van een dossier: code, type, niveau, de benaming in het NL en het FR, en de toegelaten waarden. |
 | `PUT /api/v1/klanten/{klantRef}/kantoren/{kantoorRef}/dossiers/{dossierRef}` | Bewaart een dossier in CrediMatch, of werkt het bij. **Gaat per klant open** (zie hieronder). |
 | `GET` op hetzelfde adres | Het bewaarde dossier, met de simulaties die er in CrediMatch op gemaakt werden. **Gaat per klant open.** |
+| `DELETE` op hetzelfde adres | Zet het dossier in de prullenbak van CrediMatch. |
+| `GET /api/v1/klanten/{klantRef}/kantoren/{kantoorRef}/dossiers` | Uw dossiers onder dit kantoor, per pagina, met wat sinds een tijdstip wijzigde. |
+| `POST …/dossiers/{dossierRef}/simulaties` | Rekent een prescoring op het bewaarde dossier en bewaart ze als simulatie, per bank. |
+| `GET …/dossiers/{dossierRef}/simulaties` | De simulaties op het dossier. |
+| `GET …/dossiers/{dossierRef}/documenten` | De documenten van het dossier, zonder inhoud. |
+| `GET …/dossiers/{dossierRef}/documenten/{id}` | De inhoud van één document. |
+| `POST …/dossiers/{dossierRef}/documenten` | Laadt een document op bij het dossier. |
+| `DELETE …/dossiers/{dossierRef}/documenten/{id}` | Haalt een document weg dat u zelf opliet. |
+
+Alle oproepen op een dossier **gaan per klant open** (zie [Een dossier bewaren](#een-dossier-bewaren)).
 
 ### Een kantoor aanmelden
 
@@ -158,9 +168,85 @@ Content-Type: application/json
 - Zet **geen persoonsgegevens** in de omschrijving. Zonder omschrijving heet het dossier "Dossier" gevolgd door uw
   referentie.
 - U bent de enige die het dossier wijzigt: in CrediMatch is het enkel leesbaar. Een dossier verhuist niet naar een ander
-  kantoor.
+  kantoor. Zet u het in de prullenbak (`DELETE`), dan kan het kantoor het in CrediMatch terugzetten.
 - `GET` op hetzelfde adres geeft het dossier met zijn `simulaties`: per simulatie de bank, het bedrag, de looptijd, het
   oordeel en de volledige `uitkomst`, in hetzelfde formaat als een uitkomst van de prescoring.
+
+### Een simulatie bewaren
+
+Zoals **Bewaar als simulatie** in CrediMatch: CrediMatch rekent op het dossier zoals u het bewaarde, en bewaart per bank een simulatie.
+
+```http
+POST /api/v1/klanten/hw-001/kantoren/kantoor-7/dossiers/dossier-1234/simulaties
+X-Api-Key: uw-sleutel
+Content-Type: application/json
+
+{
+  "banken":   [ { "bank": "Elantis" } ],
+  "aanvraag": [ { "bedrag": 280000, "looptijdJaren": 20 } ]
+}
+```
+
+- Alles is facultatief. Zonder `banken` rekent CrediMatch bij alle banken die uw klant aan heeft staan; per bank kiest u zoals bij de prescoring een
+  `variant` en een `tarief`. Zonder `toetsdatum` toetst CrediMatch op vandaag.
+- Met `aanvraag` rekent de simulatie met een ander bedrag of een andere looptijd, schijf per schijf in de volgorde van de schijven van het dossier.
+  Het bewaarde dossier verandert daardoor niet. Zonder `aanvraag` geldt wat in het dossier staat.
+- U krijgt `201` met de bewaarde simulaties. `GET …/simulaties` geeft ze later terug, de nieuwste eerst, ook die de makelaar in CrediMatch maakte.
+- Wijzigt het dossier terwijl CrediMatch rekent, dan wordt er niets bewaard: `409 dossier_intussen_gewijzigd`. Vraag de simulatie dan opnieuw.
+
+### Dossiers ophalen die wijzigden
+
+```http
+GET /api/v1/klanten/hw-001/kantoren/kantoor-7/dossiers?gewijzigdSinds=2026-11-27T08:00:00Z&aantal=50
+X-Api-Key: uw-sleutel
+```
+
+- U krijgt uw dossiers onder dit kantoor, het langst ongewijzigde eerst. Per dossier staat er `gewijzigdOp`: de laatste wijziging van het dossier
+  of de laatste simulatie erop, wat het laatst kwam. Zo ziet u ook een nieuwe simulatie van de makelaar.
+- `aantal` ligt tussen 1 en 200 (standaard 50). Staat er in het antwoord een `volgende`, geef die dan onveranderd mee als `cursor` voor de volgende
+  pagina. Zonder `volgende` was dit de laatste pagina.
+- Een dossier in de prullenbak staat er niet in.
+
+### Een dossier verwijderen
+
+`DELETE` op het adres van het dossier zet het in de prullenbak van CrediMatch: het blijft bewaard, en het kantoor kan het daar terugzetten. Dezelfde
+oproep nog eens geeft opnieuw `204`. Definitief wissen gebeurt enkel in CrediMatch zelf (zie [Dossiers](dossiers.md)).
+
+### Documenten
+
+Een document opladen gaat als formulier (`multipart/form-data`), met het bestand in het veld `bestand` en uw eigen referentie in `documentRef`:
+
+```http
+POST /api/v1/klanten/hw-001/kantoren/kantoor-7/dossiers/dossier-1234/documenten
+X-Api-Key: uw-sleutel
+Content-Type: multipart/form-data; boundary=grens
+
+--grens
+Content-Disposition: form-data; name="documentRef"
+
+loonfiche-2026-10
+--grens
+Content-Disposition: form-data; name="categorie"
+
+loonfiche
+--grens
+Content-Disposition: form-data; name="bestand"; filename="loonfiche.pdf"
+Content-Type: application/pdf
+
+(de inhoud van het bestand)
+--grens--
+```
+
+- `documentRef` werkt zoals `dossierRef`: dezelfde referentie met dezelfde inhoud geeft hetzelfde document (`200`), de eerste keer `201`. Met een
+  **andere inhoud** krijgt u `409 document_andere_inhoud`: CrediMatch vervangt nooit stil een document. Haal het eerst weg, of gebruik een nieuwe
+  referentie.
+- Een document is hoogstens 20 MB. Het wordt versleuteld bewaard, zoals een document dat de makelaar in CrediMatch oplaadt. Zet geen
+  persoonsgegevens in `documentRef`.
+- `GET …/documenten` geeft alle documenten van het dossier, zonder inhoud: per document de `naam`, de `soort`, de `grootte`, de `categorie`, de datum,
+  en `van`: `credimatch` als de makelaar het in CrediMatch opliet, anders uw code. `GET …/documenten/{id}` geeft de inhoud; elke download staat in het
+  actielogboek van CrediMatch.
+- **Wie een document opliet, haalt het weg.** U haalt met `DELETE …/documenten/{id}` enkel uw eigen documenten weg (`204`, ook als het al weg was). Een
+  document van een ander geeft `403 document_niet_van_afnemer`. Omgekeerd kan de makelaar in CrediMatch uw documenten niet verwijderen.
 
 ## Fouten
 
@@ -175,6 +261,13 @@ Elke fout heeft een vaste `code` en een `melding`; bij een `400` ook de lijst va
 | 404 | `klant_niet_gekoppeld` | uw `klantRef` is bij CrediMatch nog niet aan een klant gekoppeld |
 | 404 | `dossier_onbekend` | er is geen dossier met die `dossierRef` onder dit kantoor |
 | 409 | `dossier_ander_kantoor` | het dossier staat onder een ander kantoor; het verhuist niet |
-| 409 | `dossier_gearchiveerd` | het dossier staat in de prullenbak van CrediMatch |
+| 409 | `dossier_gearchiveerd` | het dossier staat in de prullenbak van CrediMatch; het kantoor kan het daar terugzetten |
+| 409 | `dossier_intussen_gewijzigd` | het dossier wijzigde terwijl CrediMatch een simulatie rekende; er is niets bewaard |
+| 409 | `dossier_ongeldig` | het bewaarde dossier past niet meer in de woordenlijst; stuur het opnieuw met `PUT` |
+| 404 | `document_onbekend` | er is geen document met dat id bij dit dossier |
+| 409 | `document_andere_inhoud` | er staat al een document met die `documentRef`, met een andere inhoud |
+| 403 | `document_niet_van_afnemer` | u probeert een document weg te halen dat u niet zelf opliet |
+| 413 | `document_te_groot` | het document is groter dan 20 MB |
+| 503 | `documenten_niet_beschikbaar` | documenten bewaren is op deze omgeving van CrediMatch nog niet ingesteld |
 | 410 | `dossier_gewist` | het kantoor heeft dit dossier definitief gewist; het wordt niet opnieuw aanvaard |
 | 429 | `te_veel_oproepen` | meer dan 60 oproepen in een minuut met deze sleutel |

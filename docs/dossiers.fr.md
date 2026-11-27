@@ -173,7 +173,7 @@ Sous chaque étape se trouve le bloc **Documents**. Cliquez dessus pour l'ouvrir
 2. Le fichier apparaît dans la liste. Le nom permet de le télécharger. Un PDF ou une photo peut aussi être consulté dans le navigateur.
 3. Le menu **⋯** permet de modifier la description ou de supprimer le document.
 
-Chaque document est enregistré de façon chiffrée, et seuls ceux qui peuvent voir ce bureau peuvent l'ouvrir. Pour un dossier provenant d'une autre application, vous pouvez uniquement consulter les documents.
+Chaque document est enregistré de façon chiffrée, et seuls ceux qui peuvent voir ce bureau peuvent l'ouvrir. Pour un dossier provenant d'une autre application, vous pouvez uniquement consulter les documents. Ce que cette application a ajouté y figure aussi ; elle seule peut le supprimer.
 
 !!! warning "Uniquement des documents fictifs"
     Dans l'environnement d'essai, vous travaillez uniquement avec des documents fictifs. Les documents réels ne seront possibles que lorsque les accords sur les données personnelles seront conclus.
@@ -211,7 +211,7 @@ Cliquez à droite dans le dossier sur **Exporter le dossier**, puis sur **Télé
 
 Cliquez à droite dans le dossier sur **Supprimer le dossier** et confirmez. Le dossier va à la [Corbeille](prullenbak.md), avec ses
 simulations. Il ne figure alors plus dans **Dossiers**, dans **Simulations** ni sur le tableau de bord. Avec **Restaurer**, vous le
-remettez, avec ses simulations. Un dossier provenant d'un autre logiciel est ici en lecture seule et n'a pas ce bouton.
+remettez, avec ses simulations. Un dossier provenant d'un autre logiciel est ici en lecture seule et n'a pas ce bouton. Si ce logiciel le met dans la corbeille, vous pouvez toutefois l'y remettre.
 
 
 ### Supprimer définitivement un dossier
