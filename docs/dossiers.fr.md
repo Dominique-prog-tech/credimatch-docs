@@ -63,7 +63,7 @@ exemple pour revenir aux demandeurs si le client avait oublié quelque chose.
 | 3. Antécédents et charges | un enregistrement à la Banque nationale, et les crédits en cours |
 | 4. Garanties | les biens : le bien financé et ce qui est donné en garantie |
 | 5. Plan financier | les travaux, les frais, les fonds propres, la durée, le taux et le crédit demandé en tranches. Si vous laissez le taux vide, chaque banque calcule avec son propre tarif |
-| 6. Particularités | ce qu'une banque ne demande que dans un cas particulier : un refinancement ou une expertise |
+| 6. Particularités | ce qu'une banque ne demande que dans un cas particulier : un refinancement, une expertise ou un [crédit-pont](#un-credit-pont) |
 | 7. Pré-scoring | vérifier par banque, et enregistrer des simulations |
 
 ### Quels champs vous voyez
@@ -100,6 +100,26 @@ Les autres choix de cette dispense sont *bien sans PEB*, *sortie d'indivision* e
 
 !!! note "Toutes les banques ne calculent pas de la même façon"
     Chez une banque, le terrain et le coût de construction suffisent ; une autre demande en plus une expertise et le PEB. La liste de ce qui manque encore indique ce qu'il faut par banque. Toutes les banques n'acceptent pas la construction en gestion propre.
+
+### Un crédit-pont
+
+Si le client achète un nouveau bien avant d'avoir vendu l'actuel, indiquez le **crédit-pont** à l'étape 6. S'il n'y en a pas, laissez le champ vide : vide
+signifie « pas de crédit-pont ».
+
+1. Indiquez le montant, la durée en mois et éventuellement le taux. Si vous laissez le taux vide, chaque banque calcule avec le taux du crédit-pont de son propre
+   tarif.
+2. Indiquez les données du bien à vendre : le type (logement privé, bien mixte ou immeuble de rapport), le pays, et ce qui prouve la valeur : le prix d'achat
+   d'origine, une expertise, ou le prix de vente avec un compromis signé.
+3. Si une hypothèque grève encore ce bien, indiquez le solde restant et le prêteur. S'il n'y en a pas, indiquez 0.
+
+**Ce que les banques en font :**
+
+- **Elantis** évalue le montant (de 25 000 € à 500 000 €), la durée (de 13 à 24 mois), le maximum selon la valeur du bien à vendre (90 % pour un logement privé,
+  80 à 85 % pour un bien mixte ou un immeuble de rapport) et les emprunteurs. L'intérêt mensuel compte dans le taux d'endettement. Une hypothèque sur le bien à
+  vendre doit être reprise dans le crédit-pont.
+- **Une banque qui n'évalue pas encore le crédit-pont** reçoit **appréciation humaine**, avec la raison. Ainsi, aucune banque ne donne un résultat comme s'il n'y
+  avait pas de crédit-pont.
+- Le crédit-pont ne compte pas dans la quotité : celle-ci porte sur le crédit à long terme et le nouveau bien.
 
 ### L'estimation des frais d'acquisition
 

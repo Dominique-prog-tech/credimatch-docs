@@ -61,7 +61,7 @@ de aanvragers als de klant iets vergeten was.
 | 3. Verleden en lasten | een vermelding bij de Nationale Bank, en de kredieten die al lopen |
 | 4. Waarborgen | de panden: het gefinancierde pand en wat er verder in waarborg gaat |
 | 5. Financieel plan | de werken, de kosten, de eigen middelen, de looptijd, de rente en het gevraagde krediet in schijven. Laat u de rente leeg, dan rekent elke bank met haar eigen tarief |
-| 6. Bijzonderheden | wat een bank enkel in een bijzonder geval vraagt: een herfinanciering of een schatting |
+| 6. Bijzonderheden | wat een bank enkel in een bijzonder geval vraagt: een herfinanciering, een schatting of een [overbruggingskrediet](#een-overbruggingskrediet) |
 | 7. Prescoring | per bank toetsen, en simulaties bewaren |
 
 ### Welke velden u ziet
@@ -98,6 +98,26 @@ De andere keuzes bij die vrijstelling zijn *pand zonder EPC*, *uitonverdeeldheid
 
 !!! note "Niet elke bank rekent hetzelfde"
     Bij de ene bank volstaan de grond en de bouwkost; een andere vraagt daarnaast een schatting en het EPC. De lijst met wat nog nodig is, zegt per bank wat ontbreekt. Bouwen in eigen beheer aanvaardt niet elke bank.
+
+### Een overbruggingskrediet
+
+Koopt de klant een nieuw pand vóór het huidige verkocht is, dan vult u in stap 6 het **overbruggingskrediet** in. Is er geen, laat het veld dan leeg: leeg
+betekent "geen overbruggingskrediet".
+
+1. Vul het bedrag in, de looptijd in maanden en eventueel de rente. Laat u de rente leeg, dan rekent elke bank met de rente van het overbruggingskrediet uit haar
+   eigen tarief.
+2. Vul de gegevens van het pand dat verkocht wordt in: de soort (privéwoning, gemengd pand of opbrengsteigendom), het land, en wat de waarde bewijst: de
+   oorspronkelijke aankoopprijs, een schatting, of de verkoopprijs met een ondertekend compromis.
+3. Staat er nog een hypotheek op dat pand, vul dan het openstaande saldo in en bij welke kredietgever. Is er geen, vul dan 0 in.
+
+**Wat de banken ermee doen:**
+
+- **Elantis** toetst het bedrag (€ 25.000 tot € 500.000), de looptijd (13 tot 24 maanden), het maximum naar de waarde van het te verkopen pand (90 % bij een
+  privéwoning, 80 tot 85 % bij een gemengd pand of een opbrengsteigendom) en de kredietnemers. De maandelijkse interest telt mee in de schuldratio. Een hypotheek
+  op het te verkopen pand moet in het overbruggingskrediet zitten.
+- **Een bank die het overbruggingskrediet nog niet toetst**, krijgt **menselijk oordeel**, met de reden erbij. Zo geeft geen enkele bank een oordeel alsof er geen
+  overbruggingskrediet was.
+- Het overbruggingskrediet telt niet mee in de quotiteit: die gaat over het langlopende krediet en het nieuwe pand.
 
 ### De raming van de aankoopkosten
 
