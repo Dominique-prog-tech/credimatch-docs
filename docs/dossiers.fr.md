@@ -106,20 +106,28 @@ Les autres choix de cette dispense sont *bien sans PEB*, *sortie d'indivision* e
 Si le client achète un nouveau bien avant d'avoir vendu l'actuel, indiquez le **crédit-pont** à l'étape 6. S'il n'y en a pas, laissez le champ vide : vide
 signifie « pas de crédit-pont ».
 
-1. Indiquez le montant, la durée en mois et éventuellement le taux. Si vous laissez le taux vide, chaque banque calcule avec le taux du crédit-pont de son propre
-   tarif.
+1. Indiquez le montant, le type (classique ou Light), la durée en mois et éventuellement le taux. Avec un crédit-pont **classique**, le client paie l'intérêt
+   chaque mois ; avec un **Light**, rien pendant la durée : l'intérêt est remboursé avec le montant à la vente. Si vous laissez le taux vide, chaque banque
+   calcule avec le taux du crédit-pont de son propre tarif.
 2. Indiquez les données du bien à vendre : le type (logement privé, bien mixte ou immeuble de rapport), le pays, et ce qui prouve la valeur : le prix d'achat
    d'origine, une expertise, ou le prix de vente avec un compromis signé.
 3. Si une hypothèque grève encore ce bien, indiquez le solde restant et le prêteur. S'il n'y en a pas, indiquez 0.
+4. Si le bien rapporte actuellement un loyer, indiquez ce loyer par mois : il disparaît après la vente.
 
 **Ce que les banques en font :**
 
 - **Elantis** évalue le montant (de 25 000 € à 500 000 €), la durée (de 13 à 24 mois), le maximum selon la valeur du bien à vendre (90 % pour un logement privé,
   80 à 85 % pour un bien mixte ou un immeuble de rapport) et les emprunteurs. L'intérêt mensuel compte dans le taux d'endettement. Une hypothèque sur le bien à
   vendre doit être reprise dans le crédit-pont.
+- **Record** évalue la durée (12 mois ; avec travaux, la période de prélèvement s'y ajoute, comptée au maximum 24 mois), le maximum de 90 % de la valeur du bien
+  à vendre (en Light avec l'intérêt sur 24 mois), et la quotité à l'acte : le crédit plus le crédit-pont par rapport à la valeur des deux biens, au maximum 90 %.
+  Avec un crédit-pont classique, l'intérêt mensuel compte dans le taux d'endettement, et Record vérifie à nouveau le taux d'endettement et la marge de confort
+  pour après la vente : sans l'intérêt et sans le loyer du bien vendu. Sans taux propre, CrediMatch calcule avec le tarif 3/3/3 de Record à votre quotité, plus
+  le supplément pour le crédit-pont.
 - **Une banque qui n'évalue pas encore le crédit-pont** reçoit **appréciation humaine**, avec la raison. Ainsi, aucune banque ne donne un résultat comme s'il n'y
   avait pas de crédit-pont.
-- Le crédit-pont ne compte pas dans la quotité : celle-ci porte sur le crédit à long terme et le nouveau bien.
+- Le crédit-pont ne compte pas dans la quotité ordinaire : celle-ci porte sur le crédit à long terme et le nouveau bien. Record vérifie en outre la quotité à
+  l'acte, crédit-pont compris.
 
 ### L'estimation des frais d'acquisition
 

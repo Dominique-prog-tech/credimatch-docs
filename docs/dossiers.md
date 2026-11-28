@@ -104,20 +104,28 @@ De andere keuzes bij die vrijstelling zijn *pand zonder EPC*, *uitonverdeeldheid
 Koopt de klant een nieuw pand vóór het huidige verkocht is, dan vult u in stap 6 het **overbruggingskrediet** in. Is er geen, laat het veld dan leeg: leeg
 betekent "geen overbruggingskrediet".
 
-1. Vul het bedrag in, de looptijd in maanden en eventueel de rente. Laat u de rente leeg, dan rekent elke bank met de rente van het overbruggingskrediet uit haar
-   eigen tarief.
+1. Vul het bedrag in, de soort (klassiek of Light), de looptijd in maanden en eventueel de rente. Bij een **klassiek** overbruggingskrediet betaalt de klant elke
+   maand de interest; bij een **Light** niets tijdens de looptijd: de interest wordt bij de verkoop met het bedrag terugbetaald. Laat u de rente leeg, dan rekent
+   elke bank met de rente van het overbruggingskrediet uit haar eigen tarief.
 2. Vul de gegevens van het pand dat verkocht wordt in: de soort (privéwoning, gemengd pand of opbrengsteigendom), het land, en wat de waarde bewijst: de
    oorspronkelijke aankoopprijs, een schatting, of de verkoopprijs met een ondertekend compromis.
 3. Staat er nog een hypotheek op dat pand, vul dan het openstaande saldo in en bij welke kredietgever. Is er geen, vul dan 0 in.
+4. Brengt het pand nu huur op, vul dan die huur per maand in: na de verkoop valt ze weg.
 
 **Wat de banken ermee doen:**
 
 - **Elantis** toetst het bedrag (€ 25.000 tot € 500.000), de looptijd (13 tot 24 maanden), het maximum naar de waarde van het te verkopen pand (90 % bij een
   privéwoning, 80 tot 85 % bij een gemengd pand of een opbrengsteigendom) en de kredietnemers. De maandelijkse interest telt mee in de schuldratio. Een hypotheek
   op het te verkopen pand moet in het overbruggingskrediet zitten.
+- **Record** toetst de looptijd (12 maanden; met werken komt de opnameperiode erbij, die hoogstens 24 maanden telt), het maximum van 90 % van de waarde van het
+  te verkopen pand (bij Light met de interest over 24 maanden erbij), en de quotiteit bij de akte: het krediet plus het overbruggingskrediet tegenover de waarde
+  van beide panden, hoogstens 90 %. Bij een klassiek overbruggingskrediet telt de maandelijkse interest mee in de schuldratio, en toetst Record de schuldratio en
+  de comfortmarge opnieuw voor na de verkoop: zonder de interest en zonder de huur van het verkochte pand. Zonder eigen rente rekent CrediMatch met het tarief
+  3/3/3 van Record bij uw quotiteit, plus de toeslag voor het overbruggingskrediet.
 - **Een bank die het overbruggingskrediet nog niet toetst**, krijgt **menselijk oordeel**, met de reden erbij. Zo geeft geen enkele bank een oordeel alsof er geen
   overbruggingskrediet was.
-- Het overbruggingskrediet telt niet mee in de quotiteit: die gaat over het langlopende krediet en het nieuwe pand.
+- Het overbruggingskrediet telt niet mee in de gewone quotiteit: die gaat over het langlopende krediet en het nieuwe pand. Record toetst daarnaast de quotiteit
+  bij de akte, met het overbruggingskrediet erbij.
 
 ### De raming van de aankoopkosten
 
