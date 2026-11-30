@@ -1,12 +1,13 @@
 ---
-description: "Dossiers in CrediMatch: een kredietdossier in stappen invullen, het bij de banken toetsen (prescoring) en simulaties bewaren."
+description: "Dossiers in CrediMatch: een kredietdossier in stappen invullen, het bij de banken toetsen (prescoring), simulaties bewaren en de kredietaanvraag opmaken."
 ---
 
 # Dossiers
 
 Op dit scherm beheert u de kredietdossiers van uw kantoren. U vult een dossier in stappen in, in de volgorde van een
 gesprek met de klant, en toetst het bij de banken: de prescoring. Elke toets kunt u met een eigen bedrag en looptijd
-bewaren als simulatie.
+bewaren als simulatie. Kent CrediMatch het aanvraagformulier van de bank, dan maakt u uit een bewaarde simulatie de
+[kredietaanvraag](#de-kredietaanvraag) op.
 
 !!! note "Proefomgeving"
     Staat bovenaan de lijst de melding over de proefomgeving, werk dan enkel met fictieve gegevens. Echte dossiers kunnen
@@ -57,8 +58,8 @@ de aanvragers als de klant iets vergeten was.
 | Stap | Wat u er invult |
 |---|---|
 | 1. Doel | wat de klant wil doen, zijn gezin, en de datum van indiening (bij een nieuw dossier staat die op vandaag) |
-| 2. Aanvragers | per aanvrager zijn naam en contactgegevens, zijn werk en zijn inkomen |
-| 3. Verleden en lasten | een vermelding bij de Nationale Bank, en de kredieten die al lopen |
+| 2. Aanvragers | per aanvrager zijn naam en contactgegevens, zijn werk en zijn inkomen, en wat de [kredietaanvraag](#wat-de-aanvraag-uit-het-dossier-haalt) over hem vraagt |
+| 3. Verleden en lasten | een vermelding bij de Nationale Bank, achterstanden, en de kredieten die al lopen |
 | 4. Waarborgen | de panden: het gefinancierde pand en wat er verder in waarborg gaat |
 | 5. Financieel plan | de werken, de kosten, de eigen middelen, de looptijd, de rente en het gevraagde krediet in schijven. Laat u de rente leeg, dan rekent elke bank met haar eigen tarief |
 | 6. Bijzonderheden | wat een bank enkel in een bijzonder geval vraagt: een herfinanciering, een schatting of een [overbruggingskrediet](#een-overbruggingskrediet) |
@@ -71,7 +72,8 @@ U ziet enkel de velden die bij uw keuzes horen:
 | Uw keuze | Wat er verandert |
 |---|---|
 | **Statuut** (stap 2, per aanvrager) | een bediende, arbeider of ambtenaar ziet *zelfstandig sinds* niet. Een zelfstandige of bedrijfsleider ziet de vragen over zijn contract, zijn indiensttreding, voltijds werken, maaltijdcheques en een bedrijfswagen niet. Een gepensioneerde ziet geen van beide |
-| **Soort last** (stap 3) | bij een kredietlijn vult u het bedrag van de lijn in; bij een andere last de maandlast, de einddatum en het saldo |
+| **Soort last** (stap 3) | bij een persoonlijke lening, een autolening of een hypothecair krediet vult u de maandlast, de einddatum en het saldo in, en voor de kredietaanvraag de kredietgever, het ontleend bedrag, de eerste vervaldag en of het krediet afgelost wordt. Bij een kredietlijn het bedrag van de lijn, de kredietgever en of ze afgelost wordt. Bij huur of onderhoudsgeld de maandlast, de einddatum en het saldo |
+| **Openstaande negatieve vermelding bij de NBB** (stap 3) | bij *Nee* vervalt de vraag naar het bedrag ervan |
 | **Collectieve schuldenregeling gehad** (stap 3) | bij *Nee* vervalt de vraag naar het einde ervan |
 | **Rentetype** (stap 5) | bij een vaste rente vervalt de maximale rentevoet |
 | **Doel** (stap 1) | de vragen over een herfinanciering in stap 6 staan er enkel bij het doel *Herfinanciering*. In stap 4 staan de *jaren sinds de aankoop* enkel bij *Verbouwing*, en de *jaren sinds de aankoop van de grond* enkel bij *Nieuwbouw* |
@@ -80,7 +82,7 @@ U ziet enkel de velden die bij uw keuzes horen:
 
 Hebt u nog niets gekozen, dan staan alle velden er. Een veld dat u al invulde, blijft staan, ook als u uw keuze wijzigt. Vraagt een bank toch een gegeven dat verborgen is, dan verschijnt het veld bij de aanvrager, het krediet of het pand waar het ontbreekt.
 
-De vraag naar een *ander Belgisch pand in waarborg* in stap 4 staat er enkel als een bank ze stelt, bijvoorbeeld bij een woonboot of een heel kleine woonentiteit. De andere velden van die stap vragen de banken bij elk dossier, dus die blijven staan.
+De vraag naar een *ander Belgisch pand in waarborg* in stap 4 staat er enkel als een bank ze stelt, bijvoorbeeld bij een woonboot of een heel kleine woonentiteit. Zo ook de vraag naar een *aankoop in het buitenland zonder rechtstreekse betaling aan de notaris daar*: die stelt een bank enkel bij een pand in het buitenland. De andere velden van die stap vragen de banken bij elk dossier, dus die blijven staan.
 
 ### Bij nieuwbouw
 
@@ -267,14 +269,15 @@ Wat blijft staan, bevat geen gegevens over de betrokkene: in het actielogboek st
     Uw kantoor beslist of er gewist mag worden: een wettelijke bewaarplicht kan voorgaan. Kijk dat na voor u klikt.
 
 !!! note "Wat wissen niet bereikt"
-    Wat buiten CrediMatch staat, moet u zelf wissen: een [export](#een-dossier-exporteren) of afdruk op uw computer, en wat een bank of een andere toepassing al kreeg. In de back-ups van CrediMatch blijven gegevens staan tot die back-ups vervallen. Wordt er ooit een back-up teruggezet, dan wist CrediMatch het dossier opnieuw.
+    Wat buiten CrediMatch staat, moet u zelf wissen: een [export](#een-dossier-exporteren), een [kredietaanvraag](#de-kredietaanvraag) of een afdruk op uw computer, en wat een bank of een andere toepassing al kreeg. In de back-ups van CrediMatch blijven gegevens staan tot die back-ups vervallen. Wordt er ooit een back-up teruggezet, dan wist CrediMatch het dossier opnieuw.
 
 ## Prescoring en simulaties
 
 1. Open de stap **7. Prescoring**.
 2. Kijk het **Bedrag** en de **Looptijd (jaren)** na. Ze staan op het gevraagde krediet en de looptijd van het dossier; u kunt
    een ander bedrag of een andere looptijd toetsen. Heeft het dossier meerdere schijven, dan staat er een rij per schijf.
-3. Kies eventueel een andere **Toetsdatum**, of bij een bank een andere variant.
+3. Kies eventueel een andere **Toetsdatum**, of bij een bank een andere variant. Bij EB Lease is dat bijvoorbeeld **roerend**, voor een
+   hypothecair krediet met roerende bestemming. Past de variant niet bij het dossier, dan zegt de kaart welke wel.
 4. Klik op **Prescoring**.
 
 Per bank krijgt u een kaart; de banken staan naast elkaar, zodat u ze kunt vergelijken. Op elke kaart:
@@ -338,20 +341,20 @@ Op de kaart van een bank:
 
 - **Rentevoet volgens tarief …**: de rente, met de formule en de looptijd eronder, en sinds wanneer dat tarief geldt. Staan er voorwaarden aan, dan staat er ook de rente zonder die voorwaarden;
 - **Eerste maandlast**, bij een variabele rente ook **Maandlast bij de maximale rente**, en de **Dossierkosten** als de bank ze noemt;
-- **Hoe die rente is opgebouwd**: klik erop om de basisrente, de kortingen en de toeslagen te zien;
+- **Hoe die rente is opgebouwd**: klik erop om de basisrente, de kortingen en de toeslagen te zien. Begrenst een bank haar toeslagen samen, dan staat er ook wat dat maximum eraf haalt: **Maximum op de toeslagen samen**;
 - **Formule**: de formule die past bij het rentetype van het dossier. U kunt er een andere kiezen. Past er geen enkele, dan staat er een streep bij de rente en vraagt de kaart om er een te kiezen. Dat telt niet als een ontbrekend gegeven;
 - **Commerciële korting**: de korting die uw organisatie instelde (zie [Banken](banken.md)). U kiest binnen het plafond; kiest u niets, dan geldt de standaard;
 - de **voorwaarden** van de bank, bijvoorbeeld een zichtrekening of een verzekering: ze staan aangevinkt, en u vinkt uit wat uw klant niet neemt. De rente rekent meteen opnieuw.
 
 CrediMatch onthoudt wat u kiest. De formule, de korting en de voorwaarden blijven per bank bij het dossier: opent u het later opnieuw, dan rekent de kaart meteen met uw keuze, en het dashboard telt ze mee. De gegevens van het dossier en de datum waarop het bijgewerkt is, wijzigen daardoor niet.
 
-Wat er uit het dossier volgt, zoals de quotiteit en de energieprestatie, kiest u niet: de kaart rekent het mee. CrediMatch toont geen JKP: dat staat in de ESIS van de bank.
+Wat er uit het dossier volgt, zoals de quotiteit en de energieprestatie, kiest u niet: de kaart rekent het mee. Ontbreekt daarvoor een gegeven, bijvoorbeeld de gedwongen verkoopwaarde bij EB Lease, dan rekent de kaart met de hoogste rente die kan gelden en zegt ze dat: met het gegeven kan de rente lager uitvallen. CrediMatch toont geen JKP: dat staat in de ESIS van de bank.
 
 Wat op de kaart kan staan in plaats van het tarief:
 
 | U ziet | Wat het betekent |
 |---|---|
-| **Eigen rentevoet uit het dossier** | in stap 5 staat een rente. Die wint, bij elke bank. De kaart zegt erbij wat het tarief zou geven. Laat de rente leeg om met het tarief te rekenen Bij Record met een variabele rente kiest u ook de formule: die beslist over de opslag op het levensminimum. Zonder formule krijgt u *niet volledig getoetst*. |
+| **Eigen rentevoet uit het dossier** | in stap 5 staat een rente. Die wint, bij elke bank. De kaart zegt erbij wat het tarief zou geven. Laat de rente leeg om met het tarief te rekenen. Bij Record met een variabele rente kiest u ook de formule: die beslist over de opslag op het levensminimum. Zonder formule krijgt u *niet volledig getoetst*. |
 | een streep en *geen tarief* | de bank heeft op de toetsdatum geen tarief. Vul in stap 5 een rente in, of kies een andere datum |
 | een streep en *De quotiteit is niet gekend* | de rente hangt van de quotiteit af. Vul eerst de gegevens in die eronder ontbreken |
 | een streep bij een formule die u eerder koos | het tarief dat nu geldt, kent die formule niet meer. Kies een andere |
@@ -373,6 +376,67 @@ leeg als ze verschilt.
 
 Alle bewaarde simulaties van uw kantoren samen staan op het scherm [Simulaties](simulaties.md).
 
+## De kredietaanvraag
+
+Bij een bank waarvan CrediMatch het aanvraagformulier kent, maakt u uit een bewaarde simulatie de kredietaanvraag op, als pdf in de
+rubrieken van dat formulier. CrediMatch kent het formulier van **EB Lease**. U downloadt de aanvraag en bezorgt ze zelf aan de bank:
+CrediMatch stuurt niets door.
+
+### Wat de aanvraag uit het dossier haalt
+
+Het formulier vraagt meer dan de prescoring: het adres en de werkgever van elke aanvrager, de kredieten die al lopen, en wie de aanvraag
+doet. U vult dat in op drie plaatsen:
+
+| Waar | Wat |
+|---|---|
+| Stap **2. Aanvragers**, per aanvrager, in het blok **Voor de kredietaanvraag** | gsm, geboorteplaats, adres, beroep, werkgever met zijn adres en telefoon |
+| Stap **3. Verleden en lasten**, per lopend krediet | de kredietgever, het ontleend bedrag, de eerste vervaldag, en of het krediet afgelost wordt met het nieuwe krediet. De prescoring telt elke last nog mee, ook een krediet dat afgelost wordt |
+| **Organisatie** > **Kantoren**, bij het kantoor van het dossier | het inschrijvingsnummer bij de FSMA, het ondernemingsnummer en het adres (zie [Kantoren](kantoren.md#een-kantoor-aanmaken-of-wijzigen)) |
+
+Op de kaart van EB Lease in de stap **Prescoring** staat **Voor de kredietaanvraag: nog … gegevens**. Klik erop: u ziet wat het formulier
+nog vraagt, met een knop **naar stap 2** of een link **bij Kantoren**. Is alles ingevuld, dan staat er **Voor de kredietaanvraag: alles is
+ingevuld**. Niets daarvan is verplicht: wat leeg blijft, komt als een lege lijn op de aanvraag, en de klant vult het met de hand in.
+
+Het adres van het pand staat niet in het dossier: die lijn blijft op de aanvraag altijd leeg.
+
+### Een kredietaanvraag opmaken
+
+1. Bewaar bij EB Lease een simulatie met het bedrag en de looptijd die de klant aanvraagt (zie [Een simulatie bewaren](#een-simulatie-bewaren)).
+2. Klik in **Bewaarde simulaties** op **Aanvraag**, onder **Hernemen**. Wat u net typte, wordt eerst bewaard.
+3. Het venster **Kredietaanvraag voor EB Lease** toont de simulatie met haar oordeel, en wat er nog ontbreekt. Is de simulatie geen
+   aanvaarding, dan zegt het venster dat: u kunt de aanvraag toch opmaken, de bank beslist.
+4. Vul per aanvrager het **Rijksregisternummer**, het **Identiteitskaartnummer** en het **Rekeningnummer** in. U mag ze ook leeg laten:
+   dan vult de klant ze met de hand in.
+5. Klik op **Aanvraag opmaken**. U ziet de aanvraag zoals ze in de pdf staat. Download ze met de knop in het voorbeeld.
+   <!-- AFBEELDING: het venster Kredietaanvraag voor EB Lease met de simulatie, het oordeel en per aanvrager de drie nummers, uit de fictieve proefklant -->
+
+Op de aanvraag staan:
+
+- het bedrag, de looptijd en de formule uit de simulatie, met het doel van het krediet. De rente staat er niet op: die bepaalt de bank.
+  Het nummer van de prospectus en de datum van de tarieflijst komen uit het tarief waarmee de simulatie rekende. Vindt CrediMatch dat
+  tarief niet meer terug, dan blijven ze open en zegt het venster dat;
+- de aanvragers, hun gezin, hun inkomsten en lasten, en de panden, uit het dossier zoals het op dat moment is;
+- de gegevens van uw kantoor, en een plaats voor de handtekening van elke aanvrager.
+
+De aanvraag is in het Nederlands: EB Lease levert haar formulier enkel in het Nederlands. De naam van het bestand bevat de bank, het
+dossiernummer en de datum, niet de naam van de klant.
+
+Het rijksregisternummer en het rekeningnummer hebben een controlegetal. Klopt er een niet, dan zegt het venster bij welke aanvrager, en
+maakt het de aanvraag niet op. Een bisnummer mag. Het identiteitskaartnummer wordt niet nagekeken, want een buitenlandse kaart heeft een
+andere vorm.
+
+### Wat CrediMatch niet bewaart
+
+CrediMatch bewaart de aanvraag niet, en ook het rijksregister-, identiteitskaart- en rekeningnummer niet. Ze staan enkel in de pdf die u
+downloadt. Sluit u het venster, dan zijn ze weg; voor een nieuwe aanvraag typt u ze opnieuw. Ze staan ook niet in een
+[export](#een-dossier-exporteren) van het dossier.
+
+CrediMatch noteert wel dat u een aanvraag opmaakte, voor welke bank en bij welk dossier, maar zonder de nummers.
+
+!!! warning "De pdf is niet versleuteld"
+    De aanvraag bevat de nummers en de gegevens van de aanvragers. Bewaar ze veilig, en verwijder ze van uw computer als de bank ze
+    heeft.
+
 ## Veelgemaakte fouten
 
 !!! warning "Bijna elke regel geeft niet volledig getoetst"
@@ -393,6 +457,14 @@ Alle bewaarde simulaties van uw kantoren samen staan op het scherm [Simulaties](
 
 !!! warning "Een bank ontbreekt bij de prescoring"
     Uw organisatie heeft ze uitgezet. Dat ziet u onder **Organisatie** > **Banken**.
+
+!!! warning "Bij een simulatie staat geen Aanvraag"
+    De knop staat enkel bij een bewaarde simulatie van een bank waarvan CrediMatch het aanvraagformulier kent, en bij een dossier dat in
+    CrediMatch aangemaakt is. Bij een dossier dat uit een andere toepassing komt, staat hij er niet.
+
+!!! warning "Het venster zegt dat een nummer niet klopt"
+    Er is een cijfer verkeerd getypt, of het nummer staat in het verkeerde veld. Kijk het nummer na op de identiteitskaart of het
+    rekeninguittreksel van de klant. Kunt u het niet nakijken, laat het veld dan leeg: de klant vult het met de hand in.
 
 ## Zie ook
 

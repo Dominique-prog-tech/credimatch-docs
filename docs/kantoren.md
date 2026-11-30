@@ -43,7 +43,10 @@ Dit kan enkel de beheerder van uw organisatie.
 2. Vul de **Naam** in. Die is verplicht: laat u ze leeg en klikt u op **Bewaren**, dan meldt het venster wat er
    ontbreekt.
 3. Laat **Actief** aangevinkt zolang het kantoor in gebruik is.
-4. Klik op **Bewaren**.
+4. Vul onder **Voor de kredietaanvraag** het **Inschrijvingsnummer bij de FSMA**, het **Ondernemingsnummer** en het adres van het
+   kantoor in. Ze komen op elke [kredietaanvraag](dossiers.md#de-kredietaanvraag) van een dossier van dit kantoor. Ze zijn niet
+   verplicht: wat leeg blijft, komt als een lege lijn op de aanvraag.
+5. Klik op **Bewaren**.
 
 ## Kiezen wie een kantoor ziet
 

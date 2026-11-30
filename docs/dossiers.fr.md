@@ -1,12 +1,13 @@
 ---
-description: "Dossiers dans CrediMatch : remplir un dossier de crédit par étapes, le vérifier auprès des banques (pré-scoring) et enregistrer des simulations."
+description: "Dossiers dans CrediMatch : remplir un dossier de crédit par étapes, le vérifier auprès des banques (pré-scoring), enregistrer des simulations et établir la demande de crédit."
 ---
 
 # Dossiers
 
 Sur cet écran, vous gérez les dossiers de crédit de vos bureaux. Vous remplissez un dossier par étapes, dans l'ordre d'un
 entretien avec le client, et vous le vérifiez auprès des banques : le pré-scoring. Chaque vérification peut être
-enregistrée comme simulation, avec un montant et une durée propres.
+enregistrée comme simulation, avec un montant et une durée propres. Si CrediMatch connaît le formulaire de demande de la
+banque, vous établissez la [demande de crédit](#la-demande-de-credit) à partir d'une simulation enregistrée.
 
 !!! note "Environnement d'essai"
     Si le message sur l'environnement d'essai figure en haut de la liste, travaillez uniquement avec des données fictives.
@@ -59,8 +60,8 @@ exemple pour revenir aux demandeurs si le client avait oublié quelque chose.
 | Étape | Ce que vous y remplissez |
 |---|---|
 | 1. Objet | ce que le client veut faire, son ménage, et la date d'introduction (aujourd'hui pour un nouveau dossier) |
-| 2. Demandeurs | pour chaque demandeur, son nom et ses coordonnées, son emploi et ses revenus |
-| 3. Antécédents et charges | un enregistrement à la Banque nationale, et les crédits en cours |
+| 2. Demandeurs | pour chaque demandeur, son nom et ses coordonnées, son emploi et ses revenus, et ce que la [demande de crédit](#ce-que-la-demande-reprend-du-dossier) demande à son sujet |
+| 3. Antécédents et charges | un enregistrement à la Banque nationale, des arriérés, et les crédits en cours |
 | 4. Garanties | les biens : le bien financé et ce qui est donné en garantie |
 | 5. Plan financier | les travaux, les frais, les fonds propres, la durée, le taux et le crédit demandé en tranches. Si vous laissez le taux vide, chaque banque calcule avec son propre tarif |
 | 6. Particularités | ce qu'une banque ne demande que dans un cas particulier : un refinancement, une expertise ou un [crédit-pont](#un-credit-pont) |
@@ -73,7 +74,8 @@ Vous ne voyez que les champs liés à vos choix :
 | Votre choix | Ce qui change |
 |---|---|
 | **Statut** (étape 2, par demandeur) | un employé, un ouvrier ou un fonctionnaire ne voit pas *indépendant depuis*. Un indépendant ou un dirigeant d'entreprise ne voit pas les questions sur son contrat, son entrée en service, le temps plein, les chèques-repas et une voiture de société. Un pensionné ne voit ni l'un ni l'autre |
-| **Type de charge** (étape 3) | pour une ligne de crédit, vous saisissez le montant de la ligne ; pour une autre charge, la mensualité, la date de fin et le solde |
+| **Type de charge** (étape 3) | pour un prêt personnel, un prêt auto ou un crédit hypothécaire, vous saisissez la mensualité, la date de fin et le solde, et pour la demande de crédit le prêteur, le montant emprunté, la première échéance et si le crédit est remboursé. Pour une ligne de crédit, le montant de la ligne, le prêteur et si elle est remboursée. Pour un loyer ou une pension alimentaire, la mensualité, la date de fin et le solde |
+| **Enregistrement négatif en cours à la BNB** (étape 3) | avec *Non*, la question sur son montant disparaît |
 | **A connu un règlement collectif de dettes** (étape 3) | avec *Non*, la question sur sa fin disparaît |
 | **Type de taux** (étape 5) | avec un taux fixe, le taux maximal disparaît |
 | **Objet** (étape 1) | les questions sur un refinancement à l'étape 6 n'apparaissent que pour l'objet *Refinancement*. À l'étape 4, les *années depuis l'achat* n'apparaissent que pour *Rénovation*, et les *années depuis l'achat du terrain* que pour *Construction neuve* |
@@ -82,7 +84,7 @@ Vous ne voyez que les champs liés à vos choix :
 
 Tant que vous n'avez rien choisi, tous les champs sont affichés. Un champ déjà rempli reste affiché, même si vous modifiez votre choix. Si une banque demande tout de même une donnée masquée, le champ apparaît chez le demandeur, pour le crédit ou pour le bien concerné.
 
-La question sur un *autre bien belge en pleine propriété en garantie*, à l'étape 4, n'apparaît que si une banque la pose, par exemple pour un bateau-logement ou une très petite unité d'habitation. Les banques demandent les autres champs de cette étape pour chaque dossier : ils restent donc affichés.
+La question sur un *autre bien belge en pleine propriété en garantie*, à l'étape 4, n'apparaît que si une banque la pose, par exemple pour un bateau-logement ou une très petite unité d'habitation. De même pour la question sur un *achat à l'étranger sans paiement direct au notaire sur place* : une banque ne la pose que pour un bien à l'étranger. Les banques demandent les autres champs de cette étape pour chaque dossier : ils restent donc affichés.
 
 ### En cas de construction neuve
 
@@ -260,7 +262,7 @@ Ce qui reste ne contient aucune donnée sur la personne concernée : le journal 
     Votre bureau décide si la suppression est autorisée : une obligation légale de conservation peut primer. Vérifiez-le avant de cliquer.
 
 !!! note "Ce que la suppression n'atteint pas"
-    Ce qui se trouve en dehors de CrediMatch, vous devez le supprimer vous-même : un [export](#exporter-un-dossier) ou une impression sur votre ordinateur, et ce qu'une banque ou une autre application a déjà reçu. Dans les sauvegardes de CrediMatch, les données restent jusqu'à l'expiration de ces sauvegardes. Si une sauvegarde est un jour restaurée, CrediMatch supprime à nouveau le dossier.
+    Ce qui se trouve en dehors de CrediMatch, vous devez le supprimer vous-même : un [export](#exporter-un-dossier), une [demande de crédit](#la-demande-de-credit) ou une impression sur votre ordinateur, et ce qu'une banque ou une autre application a déjà reçu. Dans les sauvegardes de CrediMatch, les données restent jusqu'à l'expiration de ces sauvegardes. Si une sauvegarde est un jour restaurée, CrediMatch supprime à nouveau le dossier.
 
 ### Enregistrer
 
@@ -277,7 +279,9 @@ dossier avec des modifications non enregistrées, l'écran vous demande d'abord 
 1. Ouvrez l'étape **7. Pré-scoring**.
 2. Vérifiez le **Montant** et la **Durée (années)**. Ils reprennent le crédit demandé et la durée du dossier ; vous
    pouvez vérifier un autre montant ou une autre durée. Si le dossier compte plusieurs tranches, il y a une ligne par tranche.
-3. Choisissez éventuellement une autre **Date de test**, ou une autre variante pour une banque.
+3. Choisissez éventuellement une autre **Date de test**, ou une autre variante pour une banque. Chez EB Lease, c'est par exemple
+   **roerend**, pour un crédit hypothécaire à destination mobilière. Si la variante ne correspond pas au dossier, la carte indique
+   laquelle convient.
 4. Cliquez sur **Pré-scoring**.
 
 Chaque banque reçoit une carte ; les banques figurent côte à côte, pour que vous puissiez les comparer. Sur chaque carte :
@@ -344,20 +348,20 @@ Sur la carte d'une banque :
 
 - **Taux selon le tarif …** : le taux, avec la formule et la durée en dessous, et depuis quand ce tarif est en vigueur. S'il y a des conditions, le taux sans ces conditions figure aussi ;
 - **Première mensualité**, pour un taux variable aussi **Mensualité au taux maximal**, et les **Frais de dossier** si la banque les mentionne ;
-- **Comment ce taux est composé** : cliquez dessus pour voir le taux de base, les réductions et les majorations ;
+- **Comment ce taux est composé** : cliquez dessus pour voir le taux de base, les réductions et les majorations. Si une banque plafonne ses majorations cumulées, ce que ce plafond retire figure aussi : **Plafond des majorations cumulées** ;
 - **Formule** : la formule qui correspond au type de taux du dossier. Vous pouvez en choisir une autre. Si aucune ne correspond, un trait figure à côté du taux et la carte demande d'en choisir une. Cela ne compte pas comme une donnée manquante ;
 - **Réduction commerciale** : la réduction définie par votre organisation (voir [Banques](banken.md)). Vous choisissez dans la limite du plafond ; si vous ne choisissez rien, le standard s'applique ;
 - les **conditions** de la banque, par exemple un compte à vue ou une assurance : elles sont cochées, et vous décochez ce que votre client ne prend pas. Le taux est recalculé aussitôt.
 
 CrediMatch retient ce que vous choisissez. La formule, la réduction et les conditions restent par banque dans le dossier : si vous le rouvrez plus tard, la carte calcule immédiatement avec votre choix, et le tableau de bord en tient compte. Les données du dossier et sa date de mise à jour n'en sont pas modifiées.
 
-Ce qui découle du dossier, comme la quotité et la performance énergétique, vous ne le choisissez pas : la carte en tient compte. CrediMatch n'affiche pas de TAEG : il figure dans l'ESIS de la banque.
+Ce qui découle du dossier, comme la quotité et la performance énergétique, vous ne le choisissez pas : la carte en tient compte. S'il manque une donnée pour cela, par exemple la valeur de vente forcée chez EB Lease, la carte calcule avec le taux le plus élevé qui peut s'appliquer et le signale : avec la donnée, le taux peut être plus bas. CrediMatch n'affiche pas de TAEG : il figure dans l'ESIS de la banque.
 
 Ce qui peut figurer sur la carte à la place du tarif :
 
 | Vous voyez | Ce que cela signifie |
 |---|---|
-| **Taux propre du dossier** | un taux figure à l'étape 5. Il l'emporte, pour chaque banque. La carte indique aussi ce que le tarif donnerait. Laissez le taux vide pour calculer avec le tarif Chez Record, avec un taux variable, choisissez aussi la formule : elle décide de la majoration du minimum vital. Sans formule, vous obtenez *pas entièrement vérifié*. |
+| **Taux propre du dossier** | un taux figure à l'étape 5. Il l'emporte, pour chaque banque. La carte indique aussi ce que le tarif donnerait. Laissez le taux vide pour calculer avec le tarif. Chez Record, avec un taux variable, choisissez aussi la formule : elle décide de la majoration du minimum vital. Sans formule, vous obtenez *pas entièrement vérifié*. |
 | un trait et *Aucun tarif* | la banque n'a pas de tarif à la date de test. Saisissez un taux à l'étape 5, ou choisissez une autre date |
 | un trait et *La quotité n'est pas connue* | le taux dépend de la quotité. Complétez d'abord les données qui manquent en dessous |
 | un trait pour une formule choisie auparavant | le tarif en vigueur ne connaît plus cette formule. Choisissez-en une autre |
@@ -380,6 +384,68 @@ vide s'il diffère.
 
 Toutes les simulations enregistrées de vos bureaux figurent ensemble sur l'écran [Simulations](simulaties.md).
 
+## La demande de crédit
+
+Pour une banque dont CrediMatch connaît le formulaire de demande, vous établissez la demande de crédit à partir d'une simulation
+enregistrée, en pdf, dans les rubriques de ce formulaire. CrediMatch connaît le formulaire d'**EB Lease**. Vous téléchargez la demande et
+la remettez vous-même à la banque : CrediMatch ne transmet rien.
+
+### Ce que la demande reprend du dossier
+
+Le formulaire demande plus que le pré-scoring : l'adresse et l'employeur de chaque demandeur, les crédits en cours, et qui introduit la
+demande. Vous complétez cela à trois endroits :
+
+| Où | Quoi |
+|---|---|
+| Étape **2. Demandeurs**, par demandeur, dans le bloc **Pour la demande de crédit** | GSM, lieu de naissance, adresse, profession, employeur avec son adresse et son téléphone |
+| Étape **3. Antécédents et charges**, par crédit en cours | le prêteur, le montant emprunté, la première échéance, et si le crédit est remboursé par le nouveau crédit. Le pré-scoring compte encore chaque charge, même un crédit qui sera remboursé |
+| **Organisation** > **Bureaux**, pour le bureau du dossier | le numéro d'inscription à la FSMA, le numéro d'entreprise et l'adresse (voir [Bureaux](kantoren.md#creer-ou-modifier-un-bureau)) |
+
+Sur la carte d'EB Lease à l'étape **Pré-scoring** figure **Pour la demande de crédit : encore … données**. Cliquez dessus : vous voyez ce
+que le formulaire demande encore, avec un bouton **vers l'étape 2** ou un lien **sous Bureaux**. Si tout est complété, vous lisez **Pour la
+demande de crédit : tout est complété**. Rien de tout cela n'est obligatoire : ce qui reste vide figure comme ligne vide sur la demande, et
+le client le complète à la main.
+
+L'adresse du bien ne figure pas dans le dossier : cette ligne reste toujours vide sur la demande.
+
+### Établir une demande de crédit
+
+1. Chez EB Lease, enregistrez une simulation avec le montant et la durée que le client demande (voir [Enregistrer une simulation](#enregistrer-une-simulation)).
+2. Dans **Simulations enregistrées**, cliquez sur **Demande**, sous **Reprendre**. Ce que vous venez de saisir est d'abord enregistré.
+3. La fenêtre **Demande de crédit pour EB Lease** montre la simulation avec son résultat, et ce qui manque encore. Si la simulation n'est
+   pas une acceptation, la fenêtre l'indique : vous pouvez tout de même établir la demande, la banque décide.
+4. Pour chaque demandeur, saisissez le **Numéro de registre national**, le **Numéro de carte d'identité** et le **Numéro de compte**.
+   Vous pouvez aussi les laisser vides : le client les complète alors à la main.
+5. Cliquez sur **Établir la demande**. Vous voyez la demande telle qu'elle figure dans le pdf. Téléchargez-la avec le bouton de l'aperçu.
+   <!-- AFBEELDING: la fenêtre Demande de crédit pour EB Lease avec la simulation, le résultat et les trois numéros par demandeur, du client d'essai fictif -->
+
+Sur la demande figurent :
+
+- le montant, la durée et la formule de la simulation, avec l'objet du crédit. Le taux n'y figure pas : c'est la banque qui le fixe. Le
+  numéro du prospectus et la date de la liste des tarifs proviennent du tarif avec lequel la simulation a calculé. Si CrediMatch ne
+  retrouve plus ce tarif, ils restent ouverts et la fenêtre le signale ;
+- les demandeurs, leur ménage, leurs revenus et charges, et les biens, du dossier tel qu'il est à ce moment ;
+- les données de votre bureau, et une place pour la signature de chaque demandeur.
+
+La demande est en néerlandais : EB Lease ne fournit son formulaire qu'en néerlandais. Le nom du fichier contient la banque, le numéro du
+dossier et la date, pas le nom du client.
+
+Le numéro de registre national et le numéro de compte ont un chiffre de contrôle. Si l'un d'eux n'est pas correct, la fenêtre indique pour
+quel demandeur et n'établit pas la demande. Un numéro bis est accepté. Le numéro de carte d'identité n'est pas contrôlé, car une carte
+étrangère a une autre forme.
+
+### Ce que CrediMatch ne conserve pas
+
+CrediMatch ne conserve pas la demande, ni les numéros de registre national, de carte d'identité et de compte. Ils figurent uniquement dans
+le pdf que vous téléchargez. Si vous fermez la fenêtre, ils disparaissent ; pour une nouvelle demande, vous les saisissez à nouveau. Ils ne
+figurent pas non plus dans un [export](#exporter-un-dossier) du dossier.
+
+CrediMatch note bien que vous avez établi une demande, pour quelle banque et pour quel dossier, mais sans les numéros.
+
+!!! warning "Le pdf n'est pas chiffré"
+    La demande contient les numéros et les données des demandeurs. Conservez-la en lieu sûr, et supprimez-la de votre ordinateur dès que
+    la banque l'a reçue.
+
 ## Erreurs fréquentes
 
 !!! warning "Presque chaque règle donne pas entièrement vérifié"
@@ -401,6 +467,14 @@ Toutes les simulations enregistrées de vos bureaux figurent ensemble sur l'écr
 
 !!! warning "Une banque manque au pré-scoring"
     Votre organisation l'a désactivée. Vous le voyez sous **Organisation** > **Banques**.
+
+!!! warning "Une simulation n'a pas de bouton Demande"
+    Le bouton n'apparaît que pour une simulation enregistrée d'une banque dont CrediMatch connaît le formulaire de demande, et pour un
+    dossier créé dans CrediMatch. Pour un dossier qui provient d'une autre application, il n'apparaît pas.
+
+!!! warning "La fenêtre indique qu'un numéro n'est pas correct"
+    Un chiffre a été mal saisi, ou le numéro figure dans le mauvais champ. Vérifiez-le sur la carte d'identité ou l'extrait de compte du
+    client. Si vous ne pouvez pas le vérifier, laissez le champ vide : le client le complète à la main.
 
 ## Voir aussi
 

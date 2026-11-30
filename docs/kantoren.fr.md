@@ -44,7 +44,10 @@ Seul l'administrateur de votre organisation peut le faire.
 2. Remplissez le **Nom**. Il est obligatoire : si vous le laissez vide et cliquez sur **Enregistrer**, la fenêtre
    indique ce qui manque.
 3. Laissez **Actif** coché tant que le bureau est en service.
-4. Cliquez sur **Enregistrer**.
+4. Sous **Pour la demande de crédit**, saisissez le **Numéro d'inscription à la FSMA**, le **Numéro d'entreprise** et l'adresse du
+   bureau. Ils figurent sur chaque [demande de crédit](dossiers.md#la-demande-de-credit) d'un dossier de ce bureau. Ils ne sont pas
+   obligatoires : ce qui reste vide figure comme ligne vide sur la demande.
+5. Cliquez sur **Enregistrer**.
 
 ## Choisir qui voit un bureau
 
