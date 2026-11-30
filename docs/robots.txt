@@ -1,6 +1,7 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Dicht zolang de handleiding in opbouw is (31/10/2026). Zo deden ook creditsoft-docs (tot 16/08/2026) en de andere
-# twee. Openzetten = `Allow: /` + `Sitemap: https://docs.credimatch.be/sitemap.xml`, op Dominiques woord, wanneer de
-# eerste schermen hun pagina hebben (vlootafspraak "Vindbaar", adm-appkit/docs/docs-site-vormgeving.md).
+Sitemap: https://docs.credimatch.be/sitemap.xml
+
+# Open sinds 30/11/2026, op Dominiques woord ("openzetten en linken": de handleiding wordt vindbaar en credimatch.be linkt
+# per functie naar haar pagina's). Tot dan dicht sinds 31/10/2026 (vlootafspraak "Vindbaar", adm-appkit/docs/docs-site-vormgeving.md).

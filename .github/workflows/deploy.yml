@@ -3,7 +3,7 @@ name: Deploy MkDocs
 # ✅ LIVE sinds 1/11/2026, op Dominiques woord: repo publiek, Pages aan (bron: GitHub Actions, domein docs.credimatch.be),
 # en de uitrol bij elke push naar main, zoals bij de andere drie. Bij elke push BOUWT dit de site strikt (een dode link
 # of een dood anker laat de bouw falen). Tot dan liep de uitrol enkel op een handmatige start (workflow_dispatch).
-# robots.txt blijft DICHT tot de lancering (plak 1, keuze D).
+# robots.txt staat OPEN sinds 30/11/2026, op Dominiques woord (tot dan dicht: plak 1, keuze D).
 
 on:
   push:
