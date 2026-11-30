@@ -403,7 +403,7 @@ et qui introduit la demande. Vous complétez cela ici :
 | Où | Quoi |
 |---|---|
 | Étape **2. Demandeurs**, par demandeur, dans le bloc **Pour la demande de crédit** | GSM, lieu de naissance, adresse, profession, employeur avec son adresse et son téléphone |
-| Étape **3. Antécédents et charges**, par crédit en cours | le prêteur, le montant emprunté, la première échéance, et si le crédit est remboursé par le nouveau crédit. Le pré-scoring compte encore chaque charge, même un crédit qui sera remboursé |
+| Étape **3. Antécédents et charges**, par crédit en cours | le prêteur, le montant emprunté, la première échéance, et si le crédit est remboursé par le nouveau crédit. Un crédit remboursé ne compte plus dans les charges ni dans le taux d'endettement, auprès d'aucune banque. Si vous ne le précisez pas, le pré-scoring n'est pas entièrement vérifié et la liste des données manquantes le demande pour ce crédit. Pour un loyer ou une pension alimentaire, CrediMatch ne le demande pas |
 | Étape **4. Garanties**, par bien, dans le bloc **Pour la demande de crédit** | rue et numéro, code postal et commune. Le pays figure déjà au bien |
 | Étape **6. Particularités**, au crédit-pont | l'adresse du bien à vendre |
 | **Organisation** > **Bureaux**, pour le bureau du dossier | le numéro d'inscription à la FSMA, le numéro d'entreprise et l'adresse (voir [Bureaux](kantoren.md#creer-ou-modifier-un-bureau)) |

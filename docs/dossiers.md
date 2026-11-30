@@ -396,7 +396,7 @@ panden, en wie de aanvraag doet. U vult dat hier in:
 | Waar | Wat |
 |---|---|
 | Stap **2. Aanvragers**, per aanvrager, in het blok **Voor de kredietaanvraag** | gsm, geboorteplaats, adres, beroep, werkgever met zijn adres en telefoon |
-| Stap **3. Verleden en lasten**, per lopend krediet | de kredietgever, het ontleend bedrag, de eerste vervaldag, en of het krediet afgelost wordt met het nieuwe krediet. De prescoring telt elke last nog mee, ook een krediet dat afgelost wordt |
+| Stap **3. Verleden en lasten**, per lopend krediet | de kredietgever, het ontleend bedrag, de eerste vervaldag, en of het krediet afgelost wordt met het nieuwe krediet. Een krediet dat afgelost wordt, telt bij geen enkele bank meer mee in de lasten en de schuldratio. Zegt u het niet, dan is de prescoring niet volledig getoetst en vraagt de lijst met ontbrekende gegevens het bij dat krediet. Bij huur en onderhoudsgeld vraagt CrediMatch het niet |
 | Stap **4. Waarborgen**, per pand, in het blok **Voor de kredietaanvraag** | straat en nummer, postcode en gemeente. Het land staat al bij het pand |
 | Stap **6. Bijzonderheden**, bij het overbruggingskrediet | het adres van het te verkopen pand |
 | **Organisatie** > **Kantoren**, bij het kantoor van het dossier | het inschrijvingsnummer bij de FSMA, het ondernemingsnummer en het adres (zie [Kantoren](kantoren.md#een-kantoor-aanmaken-of-wijzigen)) |
