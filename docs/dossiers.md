@@ -60,7 +60,7 @@ de aanvragers als de klant iets vergeten was.
 | 1. Doel | wat de klant wil doen, zijn gezin, en de datum van indiening (bij een nieuw dossier staat die op vandaag) |
 | 2. Aanvragers | per aanvrager zijn naam en contactgegevens, zijn werk en zijn inkomen, en wat de [kredietaanvraag](#wat-de-aanvraag-uit-het-dossier-haalt) over hem vraagt |
 | 3. Verleden en lasten | een vermelding bij de Nationale Bank, achterstanden, en de kredieten die al lopen |
-| 4. Waarborgen | de panden: het gefinancierde pand en wat er verder in waarborg gaat |
+| 4. Waarborgen | de panden: het gefinancierde pand en wat er verder in waarborg gaat, met hun adres voor de [kredietaanvraag](#wat-de-aanvraag-uit-het-dossier-haalt) |
 | 5. Financieel plan | de werken, de kosten, de eigen middelen, de looptijd, de rente en het gevraagde krediet in schijven. Laat u de rente leeg, dan rekent elke bank met haar eigen tarief |
 | 6. Bijzonderheden | wat een bank enkel in een bijzonder geval vraagt: een herfinanciering, een schatting of een [overbruggingskrediet](#een-overbruggingskrediet) |
 | 7. Prescoring | per bank toetsen, en simulaties bewaren |
@@ -227,7 +227,7 @@ Klik rechts in het dossier op **Dossier exporteren** en daarna op **Downloaden**
 
 | In de zip | Wat het is |
 |---|---|
-| `overzicht.pdf` | Het dossier om te lezen: de gegevens per stap, de aanvragers, de bewaarde simulaties en de lijst van documenten |
+| `overzicht.pdf` | Het dossier om te lezen: de gegevens per stap, de aanvragers, de adressen van de panden, de bewaarde simulaties en de lijst van documenten |
 | `gegevens.json` | Dezelfde gegevens voor een ander programma, met ook alles wat elke simulatie kreeg en gaf |
 | `documenten/` | De opgeladen bestanden |
 | `documenten/verwijderd/` | De documenten die u verwijderde, want ook die worden nog bewaard |
@@ -384,20 +384,25 @@ CrediMatch stuurt niets door.
 
 ### Wat de aanvraag uit het dossier haalt
 
-Het formulier vraagt meer dan de prescoring: het adres en de werkgever van elke aanvrager, de kredieten die al lopen, en wie de aanvraag
-doet. U vult dat in op drie plaatsen:
+Het formulier vraagt meer dan de prescoring: het adres en de werkgever van elke aanvrager, de kredieten die al lopen, het adres van de
+panden, en wie de aanvraag doet. U vult dat hier in:
 
 | Waar | Wat |
 |---|---|
 | Stap **2. Aanvragers**, per aanvrager, in het blok **Voor de kredietaanvraag** | gsm, geboorteplaats, adres, beroep, werkgever met zijn adres en telefoon |
 | Stap **3. Verleden en lasten**, per lopend krediet | de kredietgever, het ontleend bedrag, de eerste vervaldag, en of het krediet afgelost wordt met het nieuwe krediet. De prescoring telt elke last nog mee, ook een krediet dat afgelost wordt |
+| Stap **4. Waarborgen**, per pand, in het blok **Voor de kredietaanvraag** | straat en nummer, postcode en gemeente. Het land staat al bij het pand |
+| Stap **6. Bijzonderheden**, bij het overbruggingskrediet | het adres van het te verkopen pand |
 | **Organisatie** > **Kantoren**, bij het kantoor van het dossier | het inschrijvingsnummer bij de FSMA, het ondernemingsnummer en het adres (zie [Kantoren](kantoren.md#een-kantoor-aanmaken-of-wijzigen)) |
 
 Op de kaart van EB Lease in de stap **Prescoring** staat **Voor de kredietaanvraag: nog … gegevens**. Klik erop: u ziet wat het formulier
 nog vraagt, met een knop **naar stap 2** of een link **bij Kantoren**. Is alles ingevuld, dan staat er **Voor de kredietaanvraag: alles is
 ingevuld**. Niets daarvan is verplicht: wat leeg blijft, komt als een lege lijn op de aanvraag, en de klant vult het met de hand in.
 
-Het adres van het pand staat niet in het dossier: die lijn blijft op de aanvraag altijd leeg.
+Het adres van een pand komt bij *Gelegen in*, met het land erbij als het pand niet in België ligt. Het formulier vraagt het enkel voor een pand
+dat de klant al bezit: het te verkopen pand, een ander pand in waarborg, en bij werken, een verbouwing of een herfinanciering ook het
+gefinancierde pand. Bij een aankoop is het gekochte pand nog niet van de klant en staat het niet bij de eigendommen; de lijst vraagt zijn
+adres dan ook niet.
 
 ### Een kredietaanvraag opmaken
 

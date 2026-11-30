@@ -62,7 +62,7 @@ exemple pour revenir aux demandeurs si le client avait oublié quelque chose.
 | 1. Objet | ce que le client veut faire, son ménage, et la date d'introduction (aujourd'hui pour un nouveau dossier) |
 | 2. Demandeurs | pour chaque demandeur, son nom et ses coordonnées, son emploi et ses revenus, et ce que la [demande de crédit](#ce-que-la-demande-reprend-du-dossier) demande à son sujet |
 | 3. Antécédents et charges | un enregistrement à la Banque nationale, des arriérés, et les crédits en cours |
-| 4. Garanties | les biens : le bien financé et ce qui est donné en garantie |
+| 4. Garanties | les biens : le bien financé et ce qui est donné en garantie, avec leur adresse pour la [demande de crédit](#ce-que-la-demande-reprend-du-dossier) |
 | 5. Plan financier | les travaux, les frais, les fonds propres, la durée, le taux et le crédit demandé en tranches. Si vous laissez le taux vide, chaque banque calcule avec son propre tarif |
 | 6. Particularités | ce qu'une banque ne demande que dans un cas particulier : un refinancement, une expertise ou un [crédit-pont](#un-credit-pont) |
 | 7. Pré-scoring | vérifier par banque, et enregistrer des simulations |
@@ -220,7 +220,7 @@ Cliquez à droite dans le dossier sur **Exporter le dossier**, puis sur **Télé
 
 | Dans le zip | Ce que c'est |
 |---|---|
-| `overzicht.pdf` | Le dossier à lire : les données par étape, les demandeurs, les simulations enregistrées et la liste des documents |
+| `overzicht.pdf` | Le dossier à lire : les données par étape, les demandeurs, les adresses des biens, les simulations enregistrées et la liste des documents |
 | `gegevens.json` | Les mêmes données pour un autre logiciel, avec aussi tout ce que chaque simulation a reçu et donné |
 | `documenten/` | Les fichiers chargés |
 | `documenten/verwijderd/` | Les documents que vous avez supprimés, car ils sont encore conservés |
@@ -392,13 +392,15 @@ la remettez vous-même à la banque : CrediMatch ne transmet rien.
 
 ### Ce que la demande reprend du dossier
 
-Le formulaire demande plus que le pré-scoring : l'adresse et l'employeur de chaque demandeur, les crédits en cours, et qui introduit la
-demande. Vous complétez cela à trois endroits :
+Le formulaire demande plus que le pré-scoring : l'adresse et l'employeur de chaque demandeur, les crédits en cours, l'adresse des biens,
+et qui introduit la demande. Vous complétez cela ici :
 
 | Où | Quoi |
 |---|---|
 | Étape **2. Demandeurs**, par demandeur, dans le bloc **Pour la demande de crédit** | GSM, lieu de naissance, adresse, profession, employeur avec son adresse et son téléphone |
 | Étape **3. Antécédents et charges**, par crédit en cours | le prêteur, le montant emprunté, la première échéance, et si le crédit est remboursé par le nouveau crédit. Le pré-scoring compte encore chaque charge, même un crédit qui sera remboursé |
+| Étape **4. Garanties**, par bien, dans le bloc **Pour la demande de crédit** | rue et numéro, code postal et commune. Le pays figure déjà au bien |
+| Étape **6. Particularités**, au crédit-pont | l'adresse du bien à vendre |
 | **Organisation** > **Bureaux**, pour le bureau du dossier | le numéro d'inscription à la FSMA, le numéro d'entreprise et l'adresse (voir [Bureaux](kantoren.md#creer-ou-modifier-un-bureau)) |
 
 Sur la carte d'EB Lease à l'étape **Pré-scoring** figure **Pour la demande de crédit : encore … données**. Cliquez dessus : vous voyez ce
@@ -406,7 +408,10 @@ que le formulaire demande encore, avec un bouton **vers l'étape 2** ou un lien 
 demande de crédit : tout est complété**. Rien de tout cela n'est obligatoire : ce qui reste vide figure comme ligne vide sur la demande, et
 le client le complète à la main.
 
-L'adresse du bien ne figure pas dans le dossier : cette ligne reste toujours vide sur la demande.
+L'adresse d'un bien figure à *Gelegen in*, avec le pays si le bien ne se trouve pas en Belgique. Le formulaire ne la demande que pour un
+bien que le client possède déjà : le bien à vendre, un autre bien en garantie, et pour des travaux, une rénovation ou un refinancement
+aussi le bien financé. Pour un achat, le bien acheté n'appartient pas encore au client et ne figure pas parmi les biens ; la liste ne
+demande alors pas son adresse.
 
 ### Établir une demande de crédit
 
