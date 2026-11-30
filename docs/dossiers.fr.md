@@ -280,7 +280,7 @@ dossier avec des modifications non enregistrées, l'écran vous demande d'abord 
 2. Vérifiez le **Montant** et la **Durée (années)**. Ils reprennent le crédit demandé et la durée du dossier ; vous
    pouvez vérifier un autre montant ou une autre durée. Si le dossier compte plusieurs tranches, il y a une ligne par tranche.
 3. Choisissez éventuellement une autre **Date de test**, ou une autre variante pour une banque. Chez EB Lease, c'est par exemple
-   **roerend**, pour un crédit hypothécaire à destination mobilière. Si la variante ne correspond pas au dossier, la carte indique
+   **destination mobilière**, pour un crédit hypothécaire à destination mobilière. Si la variante ne correspond pas au dossier, la carte indique
    laquelle convient.
 4. Cliquez sur **Pré-scoring**.
 

@@ -276,7 +276,7 @@ Wat blijft staan, bevat geen gegevens over de betrokkene: in het actielogboek st
 1. Open de stap **7. Prescoring**.
 2. Kijk het **Bedrag** en de **Looptijd (jaren)** na. Ze staan op het gevraagde krediet en de looptijd van het dossier; u kunt
    een ander bedrag of een andere looptijd toetsen. Heeft het dossier meerdere schijven, dan staat er een rij per schijf.
-3. Kies eventueel een andere **Toetsdatum**, of bij een bank een andere variant. Bij EB Lease is dat bijvoorbeeld **roerend**, voor een
+3. Kies eventueel een andere **Toetsdatum**, of bij een bank een andere variant. Bij EB Lease is dat bijvoorbeeld **roerende bestemming**, voor een
    hypothecair krediet met roerende bestemming. Past de variant niet bij het dossier, dan zegt de kaart welke wel.
 4. Klik op **Prescoring**.
 
