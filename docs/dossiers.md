@@ -84,6 +84,15 @@ Hebt u nog niets gekozen, dan staan alle velden er. Een veld dat u al invulde, b
 
 De vraag naar een *ander Belgisch pand in waarborg* in stap 4 staat er enkel als een bank ze stelt, bijvoorbeeld bij een woonboot of een heel kleine woonentiteit. Zo ook de vraag naar een *aankoop in het buitenland zonder rechtstreekse betaling aan de notaris daar*: die stelt een bank enkel bij een pand in het buitenland. De andere velden van die stap vragen de banken bij elk dossier, dus die blijven staan.
 
+### De gemeente van het pand
+
+In stap 4 kiest u per pand de **gemeente**, uit de lijst van de Belgische gemeenten. Typ een deel van de naam en kies: *Puurs* vindt
+Puurs-Sint-Amands. Neem de gemeente na de fusies, niet de deelgemeente: voor een pand in Lippelo is dat Puurs-Sint-Amands. Een naam die
+niet in de lijst staat, neemt het veld niet aan. Leegmaken doet u met het kruisje.
+
+Sommige banken rekenen in bepaalde gemeenten met een hogere grens. Laat u de gemeente leeg en heeft zo'n bank ze nodig, dan is haar
+prescoring *niet volledig getoetst* en vraagt de lijst met ontbrekende gegevens de gemeente.
+
 ### Bij nieuwbouw
 
 Kiest u in stap 1 *Nieuwbouw*, dan heten drie velden anders, want ze dragen dan iets anders:

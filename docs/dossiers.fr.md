@@ -86,6 +86,15 @@ Tant que vous n'avez rien choisi, tous les champs sont affichés. Un champ déj�
 
 La question sur un *autre bien belge en pleine propriété en garantie*, à l'étape 4, n'apparaît que si une banque la pose, par exemple pour un bateau-logement ou une très petite unité d'habitation. De même pour la question sur un *achat à l'étranger sans paiement direct au notaire sur place* : une banque ne la pose que pour un bien à l'étranger. Les banques demandent les autres champs de cette étape pour chaque dossier : ils restent donc affichés.
 
+### La commune du bien
+
+À l'étape 4, vous choisissez pour chaque bien la **commune**, dans la liste des communes belges. Tapez une partie du nom et choisissez :
+*Puurs* trouve Puurs-Sint-Amands. Prenez la commune après les fusions, pas l'ancienne commune : pour un bien à Lippelo, c'est
+Puurs-Sint-Amands. Un nom qui ne figure pas dans la liste n'est pas accepté. Pour vider le champ, cliquez sur la croix.
+
+Certaines banques appliquent un plafond plus élevé dans certaines communes. Si vous laissez la commune vide et qu'une telle banque en a
+besoin, son pré-scoring est *pas entièrement vérifié* et la liste des données manquantes demande la commune.
+
 ### En cas de construction neuve
 
 Si vous choisissez *Construction neuve* à l'étape 1, trois champs changent de nom, car ils portent alors autre chose :
