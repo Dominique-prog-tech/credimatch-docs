@@ -124,6 +124,11 @@ betekent "geen overbruggingskrediet".
   van beide panden, hoogstens 90 %. Bij een klassiek overbruggingskrediet telt de maandelijkse interest mee in de schuldratio, en toetst Record de schuldratio en
   de comfortmarge opnieuw voor na de verkoop: zonder de interest en zonder de huur van het verkochte pand. Zonder eigen rente rekent CrediMatch met het tarief
   3/3/3 van Record bij uw quotiteit, plus de toeslag voor het overbruggingskrediet.
+- **BNP Paribas Fortis Credit Brokers** geeft een overbruggingskrediet enkel samen met een langlopend krediet. Het maximum volgt uit wat de waarde van het te
+  verkopen pand bewijst: 80 % van de oorspronkelijke aankoopprijs, 90 % van een schatting door de schatter van de bank, of 100 % van de verkoopprijs met een
+  ondertekend compromis. Een hypotheek van een andere kredietgever op het te verkopen pand laat BNPPF niet toe; een hypotheek bij BNPPF gaat van het maximum af.
+  De maandelijkse interest telt mee in de schuldratio en het restinkomen, niet voor de rente van het langlopende krediet. Zonder eigen rente rekent CrediMatch
+  met de rente van het overbruggingskrediet op de tariefkaart van de week.
 - **Een bank die het overbruggingskrediet nog niet toetst**, krijgt **menselijk oordeel**, met de reden erbij. Zo geeft geen enkele bank een oordeel alsof er geen
   overbruggingskrediet was.
 - Het overbruggingskrediet telt niet mee in de gewone quotiteit: die gaat over het langlopende krediet en het nieuwe pand. Record toetst daarnaast de quotiteit
@@ -277,7 +282,8 @@ Wat blijft staan, bevat geen gegevens over de betrokkene: in het actielogboek st
 2. Kijk het **Bedrag** en de **Looptijd (jaren)** na. Ze staan op het gevraagde krediet en de looptijd van het dossier; u kunt
    een ander bedrag of een andere looptijd toetsen. Heeft het dossier meerdere schijven, dan staat er een rij per schijf.
 3. Kies eventueel een andere **Toetsdatum**, of bij een bank een andere variant. Bij EB Lease is dat bijvoorbeeld **roerende bestemming**, voor een
-   hypothecair krediet met roerende bestemming. Past de variant niet bij het dossier, dan zegt de kaart welke wel.
+   hypothecair krediet met roerende bestemming, en bij BNP Paribas Fortis **All-in Plan**, voor een eerste aankoop met een quotiteit boven 100 %. Past de
+   variant niet bij het dossier, dan zegt de kaart welke wel.
 4. Klik op **Prescoring**.
 
 Per bank krijgt u een kaart; de banken staan naast elkaar, zodat u ze kunt vergelijken. Op elke kaart:

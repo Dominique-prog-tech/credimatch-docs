@@ -126,6 +126,11 @@ signifie « pas de crédit-pont ».
   Avec un crédit-pont classique, l'intérêt mensuel compte dans le taux d'endettement, et Record vérifie à nouveau le taux d'endettement et la marge de confort
   pour après la vente : sans l'intérêt et sans le loyer du bien vendu. Sans taux propre, CrediMatch calcule avec le tarif 3/3/3 de Record à votre quotité, plus
   le supplément pour le crédit-pont.
+- **BNP Paribas Fortis Credit Brokers** n'accorde un crédit-pont qu'avec un crédit à long terme. Le maximum découle de ce que prouve la valeur du bien à
+  vendre : 80 % du prix d'achat d'origine, 90 % d'une expertise par l'expert de la banque, ou 100 % du prix de vente avec un compromis signé. BNPPF n'accepte
+  pas d'hypothèque d'un autre prêteur sur le bien à vendre ; une hypothèque chez BNPPF est déduite du maximum. L'intérêt mensuel compte dans le taux
+  d'endettement et le revenu résiduel, pas pour le taux du crédit à long terme. Sans taux propre, CrediMatch calcule avec le taux du crédit-pont de la carte
+  tarifaire de la semaine.
 - **Une banque qui n'évalue pas encore le crédit-pont** reçoit **appréciation humaine**, avec la raison. Ainsi, aucune banque ne donne un résultat comme s'il n'y
   avait pas de crédit-pont.
 - Le crédit-pont ne compte pas dans la quotité ordinaire : celle-ci porte sur le crédit à long terme et le nouveau bien. Record vérifie en outre la quotité à
@@ -280,8 +285,8 @@ dossier avec des modifications non enregistrées, l'écran vous demande d'abord 
 2. Vérifiez le **Montant** et la **Durée (années)**. Ils reprennent le crédit demandé et la durée du dossier ; vous
    pouvez vérifier un autre montant ou une autre durée. Si le dossier compte plusieurs tranches, il y a une ligne par tranche.
 3. Choisissez éventuellement une autre **Date de test**, ou une autre variante pour une banque. Chez EB Lease, c'est par exemple
-   **destination mobilière**, pour un crédit hypothécaire à destination mobilière. Si la variante ne correspond pas au dossier, la carte indique
-   laquelle convient.
+   **destination mobilière**, pour un crédit hypothécaire à destination mobilière, et chez BNP Paribas Fortis **All-in Plan**, pour un premier achat avec
+   une quotité supérieure à 100 %. Si la variante ne correspond pas au dossier, la carte indique laquelle convient.
 4. Cliquez sur **Pré-scoring**.
 
 Chaque banque reçoit une carte ; les banques figurent côte à côte, pour que vous puissiez les comparer. Sur chaque carte :
