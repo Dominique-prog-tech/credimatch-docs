@@ -361,7 +361,7 @@ modifient souvent : la même vérification peut donner un autre taux la semaine 
 Sur la carte d'une banque :
 
 - **Taux selon le tarif …** : le taux, avec la formule et la durée en dessous, et depuis quand ce tarif est en vigueur. S'il y a des conditions, le taux sans ces conditions figure aussi ;
-- **Première mensualité**, pour un taux variable aussi **Mensualité au taux maximal**, et les **Frais de dossier** si la banque les mentionne ;
+- **Première mensualité**, pour un taux variable aussi **Mensualité au taux minimal** et **Mensualité au taux maximal**, et les **Frais de dossier** si la banque les mentionne. Le taux minimal est le taux moins la plus forte baisse que la formule permet, et jamais moins de 0 %. Si le tarif de la banque ne mentionne pas cette baisse, un trait figure avec la raison ;
 - **Comment ce taux est composé** : cliquez dessus pour voir le taux de base, les réductions et les majorations. Si une banque plafonne ses majorations cumulées, ce que ce plafond retire figure aussi : **Plafond des majorations cumulées** ;
 - **Formule** : la formule qui correspond au type de taux du dossier. Vous pouvez en choisir une autre. Si aucune ne correspond, un trait figure à côté du taux et la carte demande d'en choisir une. Cela ne compte pas comme une donnée manquante ;
 - **Réduction commerciale** : la réduction définie par votre organisation (voir [Banques](banken.md)). Vous choisissez dans la limite du plafond ; si vous ne choisissez rien, le standard s'applique ;

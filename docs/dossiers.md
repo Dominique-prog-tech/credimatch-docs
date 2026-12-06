@@ -355,7 +355,7 @@ ze vaak: dezelfde toets kan volgende week een andere rente geven.
 Op de kaart van een bank:
 
 - **Rentevoet volgens tarief …**: de rente, met de formule en de looptijd eronder, en sinds wanneer dat tarief geldt. Staan er voorwaarden aan, dan staat er ook de rente zonder die voorwaarden;
-- **Eerste maandlast**, bij een variabele rente ook **Maandlast bij de maximale rente**, en de **Dossierkosten** als de bank ze noemt;
+- **Eerste maandlast**, bij een variabele rente ook **Maandlast bij de minimale rente** en **Maandlast bij de maximale rente**, en de **Dossierkosten** als de bank ze noemt. De minimale rente is de rente min de grootste daling die de formule toelaat, en nooit lager dan 0 %. Noemt het tarief van de bank die daling niet, dan staat er een streep met de reden;
 - **Hoe die rente is opgebouwd**: klik erop om de basisrente, de kortingen en de toeslagen te zien. Begrenst een bank haar toeslagen samen, dan staat er ook wat dat maximum eraf haalt: **Maximum op de toeslagen samen**;
 - **Formule**: de formule die past bij het rentetype van het dossier. U kunt er een andere kiezen. Past er geen enkele, dan staat er een streep bij de rente en vraagt de kaart om er een te kiezen. Dat telt niet als een ontbrekend gegeven;
 - **Commerciële korting**: de korting die uw organisatie instelde (zie [Banken](banken.md)). U kiest binnen het plafond; kiest u niets, dan geldt de standaard;
