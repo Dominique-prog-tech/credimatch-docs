@@ -27,7 +27,7 @@ Dans le menu, cliquez sur **Écran d'essai**.
 1. Sous **Charger un cas de test**, choisissez un cas de test d'une banque et cliquez sur **Charger**. Le cas apparaît
    dans la zone de texte.
 2. Adaptez les valeurs dans la zone de texte si vous voulez vérifier un autre cas. Le cas est au format qu'utilisent
-   aussi d'autres logiciels ; les noms des données sont ceux des dossiers.
+   aussi d'autres logiciels ; les noms des données sont ceux des dossiers. Un taux y figure comme une fraction : `0.035` vaut 3,5 %.
 3. Choisissez éventuellement une autre **Date de test**. L'écran s'ouvre sur la date du jour ; un cas de test chargé
    apporte sa propre date, car son résultat attendu en dépend.
 4. Cliquez sur **Calculer**.

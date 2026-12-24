@@ -26,7 +26,7 @@ Klik in het menu op **Proefscherm**.
 
 1. Kies bij **Toetsgeval laden** een toetsgeval van een bank en klik op **Laden**. Het geval verschijnt in het tekstvak.
 2. Pas de waarden in het tekstvak aan als u een ander geval wil toetsen. Het geval staat in het formaat dat ook andere
-   software gebruikt; de namen van de gegevens zijn die van de dossiers.
+   software gebruikt; de namen van de gegevens zijn die van de dossiers. Een rente staat er als een fractie: `0.035` is 3,5 %.
 3. Kies eventueel een andere **Toetsdatum**. Het scherm opent op vandaag; een geladen toetsgeval brengt zijn eigen
    datum mee, omdat zijn verwachte uitkomst daarvan afhangt.
 4. Klik op **Rekenen**.

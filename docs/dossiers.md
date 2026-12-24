@@ -76,9 +76,9 @@ U ziet enkel de velden die bij uw keuzes horen:
 | **Openstaande negatieve vermelding bij de NBB** (stap 3) | bij *Nee* vervalt de vraag naar het bedrag ervan |
 | **Collectieve schuldenregeling gehad** (stap 3) | bij *Nee* vervalt de vraag naar het einde ervan |
 | **Rentetype** (stap 5) | bij een vaste rente vervalt de maximale rentevoet |
-| **Doel** (stap 1) | de vragen over een herfinanciering in stap 6 staan er enkel bij het doel *Herfinanciering*. In stap 4 staan de *jaren sinds de aankoop* enkel bij *Verbouwing*, en de *jaren sinds de aankoop van de grond* enkel bij *Nieuwbouw* |
+| **Doel** (stap 1) | de vragen over een herfinanciering in stap 6 staan er enkel bij het doel *Herfinanciering*. In stap 4 staan de *jaren sinds de aankoop* enkel bij *Verbouwing*, en de *jaren sinds de aankoop van de grond* enkel bij *Nieuwbouw*. De vraag of een [tweede pand](#een-tweede-pand) mee aangekocht wordt, staat er enkel bij een aankoop |
 | **EPC-attest aanwezig** (stap 4, per pand) | bij *Ja* vervalt de vrijstelling van het EPC-attest |
-| **Gedeeltelijke verhuur** (stap 4) | bij *Nee* vervalt de vraag of de kredietnemer zelf een entiteit bewoont |
+| **Gedeeltelijke verhuur** (stap 4) | bij *Nee* vervalt de vraag of de kredietnemer zelf een entiteit bewoont (zie [Een verhuurd pand](#een-verhuurd-pand)) |
 
 Hebt u nog niets gekozen, dan staan alle velden er. Een veld dat u al invulde, blijft staan, ook als u uw keuze wijzigt. Vraagt een bank toch een gegeven dat verborgen is, dan verschijnt het veld bij de aanvrager, het krediet of het pand waar het ontbreekt.
 
@@ -93,6 +93,31 @@ niet in de lijst staat, neemt het veld niet aan. Leegmaken doet u met het kruisj
 Sommige banken rekenen in bepaalde gemeenten met een hogere grens. Laat u de gemeente leeg en heeft zo'n bank ze nodig, dan is haar
 prescoring *niet volledig getoetst* en vraagt de lijst met ontbrekende gegevens de gemeente.
 
+### Een tweede pand
+
+Pand 1 is altijd het pand dat het krediet financiert. Voegt u bij een aankoop een tweede pand toe, beantwoord dan de vraag *pand wordt mee aangekocht*:
+
+| Uw antwoord | Wat het betekent | Wat telt voor de banken |
+|---|---|---|
+| **Ja** | de klant koopt het samen met pand 1, bijvoorbeeld een garage of een stuk grond | het hoort bij de aankoop, zoals pand 1 |
+| **Nee** | de klant heeft het al en geeft het mee in waarborg | de schatting. Wat hij er ooit voor betaalde, dient enkel voor de kredietaanvraag |
+| **Niet gekend** | u weet het nog niet | de prescoring is *niet volledig getoetst* en vraagt het |
+
+Bij een ander doel dan een aankoop staat de vraag er niet: de klant heeft het tweede pand dan al, en zijn schatting telt.
+
+### Een verhuurd pand
+
+Verhuurt de klant het pand dat hij financiert, zeg dat dan in stap 4 met twee vragen:
+
+| Wat de klant doet | *Gedeeltelijke verhuur* | *Kredietnemer bewoont zelf een entiteit* |
+|---|---|---|
+| woont er zelf | Nee | de vraag vervalt |
+| woont er en verhuurt een deel | Ja | Ja |
+| verhuurt het hele pand | Ja | Nee |
+
+**Record** laat voor een pand dat volledig verhuurd wordt hoogstens 80 % van de waarde toe, in plaats van 90 %. Boven 80 % vraagt Record dus altijd of het pand
+verhuurd wordt. Andere banken stellen hun eigen voorwaarden. CrediMatch toetst die nog niet allemaal: kijk ze bij een volledig verhuurd pand na bij de bank.
+
 ### Bij nieuwbouw
 
 Kiest u in stap 1 *Nieuwbouw*, dan heten drie velden anders, want ze dragen dan iets anders:
@@ -101,14 +126,30 @@ Kiest u in stap 1 *Nieuwbouw*, dan heten drie velden anders, want ze dragen dan 
 |---|---|---|
 | *prijs of waarde van de grond* | 4 | wat de grond kost of waard is. Bij een aankoop op plan: het deel van de prijs voor de grond |
 | *bouwkost (incl. btw, architect en aansluitingen)* | 5 | wat het bouwen kost. Bij een aankoop op plan: het deel van de prijs voor het gebouw |
-| *waarde van het afgewerkte pand (expertise)* | 5 | de waarde uit de expertise, als die er is. Is er geen, dan laat u het veld leeg |
+| *waarde van het afgewerkte pand (expertise)* | 5 | de waarde uit de expertise, als die er is. Is er geen, dan laat u het veld leeg. Een bank die ermee rekent, zoals [Record](#werken-en-nieuwbouw-bij-record), vraagt ze dan |
 
-Kies in stap 4 bij *vrijstelling van EPC-attest* de waarde **nieuwbouw** voor het pand dat gebouwd wordt: er is dan nog geen EPC. Een tweede pand in waarborg is geen nieuwbouw: daar vult u de schatting en het EPC in zoals anders.
+Kies in stap 4 bij *vrijstelling van EPC-attest* de waarde **nieuwbouw** voor het pand dat gebouwd wordt: het heeft nog geen attest. Vraagt een bank toch het EPC-cijfer, vul dan de verwachte score in. Een tweede pand in waarborg is geen nieuwbouw: daar vult u de schatting en het EPC in zoals anders.
 
 De andere keuzes bij die vrijstelling zijn *pand zonder EPC*, *uitonverdeeldheidtreding* en *verworven vóór de EPC-plicht*. De bank vraagt dan geen attest, maar kan wel nog het EPC-cijfer vragen.
 
 !!! note "Niet elke bank rekent hetzelfde"
     Bij de ene bank volstaan de grond en de bouwkost; een andere vraagt daarnaast een schatting en het EPC. De lijst met wat nog nodig is, zegt per bank wat ontbreekt. Bouwen in eigen beheer aanvaardt niet elke bank.
+
+### Werken en nieuwbouw bij Record
+
+Bij een aankoop met werken, een verbouwing of een nieuwbouw kijkt **Record** naar twee quotiteiten. Beide moeten onder de grens blijven.
+
+| Quotiteit | Het krediet | De waarde |
+|---|---|---|
+| **bij de akte** | wat bij de akte vrijkomt: het gevraagde krediet zonder de werken | de waarde van vandaag |
+| **na de werken** | het hele krediet | de waarde na de werken |
+
+Een voorbeeld: een pand van € 200.000, werken voor € 60.000, een krediet van € 220.000 en een waarde na de werken van € 260.000. Bij de akte komt € 160.000 vrij, dat
+is 80 % van € 200.000. Na de werken is het € 220.000 op € 260.000, dat is 84,6 %.
+
+Op de kaart van Record staat de hoogste van de twee als quotiteit, met beide cijfers eronder: *bij de akte 80,0 % · na de werken 84,6 %*. Vul in stap 5 dus ook de
+*waarde na de werken* in, zoals de schatter ze bepaalt. Bij nieuwbouw heet dat veld *waarde van het afgewerkte pand*. Zonder die waarde is het dossier bij Record
+*niet volledig getoetst*.
 
 ### Een overbruggingskrediet
 
@@ -129,8 +170,9 @@ betekent "geen overbruggingskrediet".
   privéwoning, 80 tot 85 % bij een gemengd pand of een opbrengsteigendom) en de kredietnemers. De maandelijkse interest telt mee in de schuldratio. Een hypotheek
   op het te verkopen pand moet in het overbruggingskrediet zitten.
 - **Record** toetst de looptijd (12 maanden; met werken komt de opnameperiode erbij, die hoogstens 24 maanden telt), het maximum van 90 % van de waarde van het
-  te verkopen pand (bij Light met de interest over 24 maanden erbij), en de quotiteit bij de akte: het krediet plus het overbruggingskrediet tegenover de waarde
-  van beide panden, hoogstens 90 %. Bij een klassiek overbruggingskrediet telt de maandelijkse interest mee in de schuldratio, en toetst Record de schuldratio en
+  te verkopen pand (bij Light met de interest over 24 maanden erbij), en de quotiteit zolang het oude pand niet verkocht is: het krediet plus het overbruggingskrediet
+  tegenover de waarde van beide panden, hoogstens 90 %, of 80 % als het nieuwe pand volledig verhuurd wordt. Met werken toetst Record dat bij de akte en na de
+  werken. Bij een klassiek overbruggingskrediet telt de maandelijkse interest mee in de schuldratio, en toetst Record de schuldratio en
   de comfortmarge opnieuw voor na de verkoop: zonder de interest en zonder de huur van het verkochte pand. Zonder eigen rente rekent CrediMatch met het tarief
   3/3/3 van Record bij uw quotiteit, plus de toeslag voor het overbruggingskrediet.
 - **BNP Paribas Fortis Credit Brokers** geeft een overbruggingskrediet enkel samen met een langlopend krediet. Het maximum volgt uit wat de waarde van het te
@@ -141,13 +183,13 @@ betekent "geen overbruggingskrediet".
 - **Een bank die het overbruggingskrediet nog niet toetst**, krijgt **menselijk oordeel**, met de reden erbij. Zo geeft geen enkele bank een oordeel alsof er geen
   overbruggingskrediet was.
 - Het overbruggingskrediet telt niet mee in de gewone quotiteit: die gaat over het langlopende krediet en het nieuwe pand. Record toetst daarnaast de quotiteit
-  bij de akte, met het overbruggingskrediet erbij.
+  met het overbruggingskrediet erbij.
 
 ### De raming van de aankoopkosten
 
 In stap 5 raamt CrediMatch de aankoopkosten volgens de tarieven van de notarissen. U ziet de registratierechten, het ereloon van de notaris, de kosten van het krediet, de administratie en de btw, met het totaal eronder.
 
-1. Vul het doel, het pand met zijn provincie en aankoopprijs, *eigen en enige woning* en het gevraagde krediet in. Ontbreekt er iets, dan vraagt de raming het.
+1. Vul het doel, het pand met zijn provincie en aankoopprijs, *eigen en enige woning* en het gevraagde krediet in. Ontbreekt er iets, dan vraagt de raming het. Bij een [tweede pand](#een-tweede-pand) vraagt ze ook of het mee aangekocht wordt.
 2. Klik op **Overnemen in het dossier**. Het totaal komt in het veld *aankoopkosten*, en u kan het daarna nog wijzigen.
 3. Wijkt het bedrag in het dossier af van de raming, dan zegt het scherm dat.
 
@@ -199,6 +241,18 @@ Een leeg veld betekent **niet gekend**. De prescoring zegt dan welk gegeven ontb
 - Een bedrag dat nul is, vult u in als **0**. Zijn er geen werken, vul dan **0** in bij de werken: leeg betekent dat de
   werken niet gekend zijn. Dat staat ook onder het veld.
 
+### Een rente typen, en kiezen uit een lijst
+
+**Een rente of een privégedeelte** typt u in procent: **3,5** voor 3,5 %. Het veld zet er het %-teken bij. Een rente ligt tussen 0,1 % en 20 %. Typt u iets wat niet
+kan, dan zegt het veld wat er wel kan, en bewaart of rekent CrediMatch pas als u het aanpast. Kent u de rente niet, laat het veld dan leeg:
+elke bank rekent dan met haar eigen tarief.
+
+**In een keuzelijst** zoekt u op een deel van de naam, met of zonder accenten. Bij een land staan de zes landen die het vaakst voorkomen bovenaan, en daarna alle andere
+op alfabet. U kiest altijd iets uit de lijst: een tekst die er niet in staat, neemt het veld niet aan.
+
+Enkel bij een **kredietgever** kunt u ook zelf een naam opgeven. Kies **een andere kredietgever** en typ de naam in het veld eronder. Die naam komt ook op de
+[kredietaanvraag](#de-kredietaanvraag).
+
 ### Het overzicht in het financieel plan
 
 Onder de stap **Financieel plan** staat een overzicht: de aankoopprijs van de panden, de werken, de aankoopkosten, het
@@ -210,11 +264,17 @@ prescoring.
 ### Bewaren
 
 Het dossier wordt bewaard telkens u naar een andere stap gaat: met **Volgende**, met **Vorige** of met een klik op de
-stappenbalk. Onderaan ziet u om hoe laat het laatst bewaard werd. Wilt u op een stap blijven, klik dan op **Bewaren**.
+stappenbalk. Onder elke stap leest u hoe het ervoor staat: *bewaard om* met het uur, of *nog niet bewaard* zodra u iets wijzigt.
+Wilt u op een stap blijven, klik dan op **Bewaren**.
 
 Lukt het bewaren niet, bijvoorbeeld omdat de omschrijving leeg is, dan gaat u toch naar de stap die u koos. Wat u
 invulde, blijft staan, en de melding blijft bovenaan staan tot het bewaren lukt. Verlaat u het dossier met wijzigingen die
 nog niet bewaard zijn, dan vraagt het scherm eerst of u toch wil weggaan.
+
+**Bij een storing** zegt de melding dat het bewaren niet lukte. Laat het scherm open: wat u typte, staat er nog. Klik wat later opnieuw op **Bewaren**.
+
+**Valt uw verbinding even weg**, dan toont CrediMatch een venster tot de verbinding er weer is. Laad de pagina intussen niet opnieuw. Wat u typte, blijft staan. Wat u
+tijdens de onderbreking koos in een lijst, met een knop of in de kalender, kiest u opnieuw. Kijk daarna onder de stap of alles bewaard is.
 
 ### Documenten
 
@@ -299,7 +359,7 @@ Per bank krijgt u een kaart; de banken staan naast elkaar, zodat u ze kunt verge
 
 - het **oordeel**, groot bovenaan, met de versie van de regels en tot wanneer ze nagekeken zijn;
 - drie kerncijfers, zoals die bank ze rekent: de **quotiteit**, de **schuldratio** en het **saldo na alle lasten**,
-  met het bestaans- of levensminimum eronder. Kan de bank een cijfer nog niet berekenen, dan staat er een streep met een
+  met het bestaans- of levensminimum eronder. Bij werken of nieuwbouw toont [Record](#werken-en-nieuwbouw-bij-record) twee quotiteiten. Kan de bank een cijfer nog niet berekenen, dan staat er een streep met een
   korte reden, en het deel dat al gekend is. De volledige uitleg staat bij **Wat weegt op het oordeel**;
 - de **rente** van die bank, met de maandlast en uw keuzes (zie [De rente per bank](#de-rente-per-bank));
 - ontbreken er gegevens, dan de lijst **Deze gegevens ontbreken**, met elk gegeven één keer en een knop **naar stap …**
@@ -463,6 +523,14 @@ CrediMatch noteert wel dat u een aanvraag opmaakte, voor welke bank en bij welk 
     Er ontbreekt een gegeven dat de bank nodig heeft, bijvoorbeeld de geboortedatum van een aanvrager. De lijst **Deze
     gegevens ontbreken** zegt welke. Klik op **naar stap …** en vul ze in. Ga daarna terug naar de stap **Prescoring** en
     klik opnieuw op **Prescoring**: de stappenbalk toont intussen al welke stappen nog iets missen.
+
+!!! warning "Een aankoop met twee panden is bij elke bank niet volledig getoetst"
+    Zeg in stap 4 bij pand 2 of de klant het mee aankoopt. Zonder dat antwoord weten de banken niet of de prijs of de schatting telt
+    (zie [Een tweede pand](#een-tweede-pand)).
+
+!!! warning "Een verhuurd pand krijgt een te gunstig oordeel"
+    Kijk stap 4 na. Verhuurt de klant het hele pand, dan staat *Gedeeltelijke verhuur* op **Ja** en *Kredietnemer bewoont zelf een entiteit* op **Nee**. Met
+    *Gedeeltelijke verhuur* op **Nee** toetsen de banken alsof de klant er zelf woont.
 
 !!! warning "Alle banken tonen dezelfde rente"
     In stap 5 staat een rente: die wint bij elke bank. Maak ze leeg om met het tarief van elke bank te rekenen.

@@ -84,6 +84,9 @@ Content-Type: application/json
 
 - Les codes du dossier sont celles de `GET /api/v1/woordenlijst`.
 - **Une valeur doit être exacte.** Pour une donnée avec `waarden`, l'API n'accepte que ces valeurs. Avec `formaat: landcode`, c'est un code pays en majuscules, comme `BE`. `Bediende` ou `be` donne un `400`, aussi à l'enregistrement d'un dossier. Si aucune valeur ne convient, omettez la donnée.
+- **Le premier bien de `panden` est le bien que le crédit finance.** Si vous envoyez un autre bien lors d'un achat, indiquez pour ce bien avec `mee_aangekocht` si le client l'achète en même temps (`true`) ou s'il le possède déjà et le donne en garantie (`false`). Sans cette réponse, le résultat est *niet volledig getoetst*.
+- **Un taux et une part sont des fractions :** `0.035` vaut 3,5 %.
+- Si un prêteur ne figure pas parmi les `waarden`, envoyez `andere`.
 - **Une donnée que vous ne connaissez pas, vous l'omettez.** Ce n'est pas une erreur : la banque reçoit alors le résultat
   *niet volledig getoetst* (pas entièrement vérifié), avec la raison.
 - Sans `toetsdatum`, CrediMatch vérifie à la date du jour. Sans `banken`, il vérifie auprès de toutes les banques que votre

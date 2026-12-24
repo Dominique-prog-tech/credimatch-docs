@@ -83,6 +83,9 @@ Content-Type: application/json
 
 - De codes in het dossier zijn die van `GET /api/v1/woordenlijst`.
 - **Een waarde moet exact kloppen.** Bij een gegeven met `waarden` aanvaardt de API enkel die waarden. Bij `formaat: landcode` is het een landcode in hoofdletters, zoals `BE`. `Bediende` of `be` geeft een `400`, ook bij het bewaren van een dossier. Hebt u geen passende waarde, laat het gegeven dan weg.
+- **Het eerste pand in `panden` is het pand dat het krediet financiert.** Stuurt u bij een aankoop nog een pand mee, zeg dan bij dat pand met `mee_aangekocht` of de klant het mee aankoopt (`true`) of al heeft en mee in waarborg geeft (`false`). Zonder dat antwoord is het oordeel *niet volledig getoetst*.
+- **Een rente en een aandeel zijn een fractie:** `0.035` is 3,5 %.
+- Staat een kredietgever niet bij de `waarden`, stuur dan `andere`.
 - **Een gegeven dat u niet kent, laat u weg.** Dat is geen fout: de bank krijgt dan het oordeel *niet volledig getoetst*,
   met de reden.
 - Zonder `toetsdatum` toetst CrediMatch op vandaag. Zonder `banken` toetst het bij alle banken die uw klant aan heeft staan.

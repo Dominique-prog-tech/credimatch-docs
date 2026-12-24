@@ -78,9 +78,9 @@ Vous ne voyez que les champs liés à vos choix :
 | **Enregistrement négatif en cours à la BNB** (étape 3) | avec *Non*, la question sur son montant disparaît |
 | **A connu un règlement collectif de dettes** (étape 3) | avec *Non*, la question sur sa fin disparaît |
 | **Type de taux** (étape 5) | avec un taux fixe, le taux maximal disparaît |
-| **Objet** (étape 1) | les questions sur un refinancement à l'étape 6 n'apparaissent que pour l'objet *Refinancement*. À l'étape 4, les *années depuis l'achat* n'apparaissent que pour *Rénovation*, et les *années depuis l'achat du terrain* que pour *Construction neuve* |
+| **Objet** (étape 1) | les questions sur un refinancement à l'étape 6 n'apparaissent que pour l'objet *Refinancement*. À l'étape 4, les *années depuis l'achat* n'apparaissent que pour *Rénovation*, et les *années depuis l'achat du terrain* que pour *Construction neuve*. La question de savoir si un [deuxième bien](#un-deuxieme-bien) est acheté en même temps n'apparaît que pour un achat |
 | **Certificat PEB disponible** (étape 4, par bien) | avec *Oui*, la dispense de certificat PEB disparaît |
-| **Location partielle** (étape 4) | avec *Non*, la question de savoir si l'emprunteur occupe lui-même une entité disparaît |
+| **Location partielle** (étape 4) | avec *Non*, la question de savoir si l'emprunteur occupe lui-même une entité disparaît (voir [Un bien mis en location](#un-bien-mis-en-location)) |
 
 Tant que vous n'avez rien choisi, tous les champs sont affichés. Un champ déjà rempli reste affiché, même si vous modifiez votre choix. Si une banque demande tout de même une donnée masquée, le champ apparaît chez le demandeur, pour le crédit ou pour le bien concerné.
 
@@ -95,6 +95,32 @@ Puurs-Sint-Amands. Un nom qui ne figure pas dans la liste n'est pas accepté. Po
 Certaines banques appliquent un plafond plus élevé dans certaines communes. Si vous laissez la commune vide et qu'une telle banque en a
 besoin, son pré-scoring est *pas entièrement vérifié* et la liste des données manquantes demande la commune.
 
+### Un deuxième bien
+
+Le bien 1 est toujours celui que le crédit finance. Si vous ajoutez un deuxième bien lors d'un achat, répondez à la question *bien acheté en même temps* :
+
+| Votre réponse | Ce que cela signifie | Ce qui compte pour les banques |
+|---|---|---|
+| **Oui** | le client l'achète avec le bien 1, par exemple un garage ou un terrain | il fait partie de l'achat, comme le bien 1 |
+| **Non** | le client le possède déjà et le donne en garantie | la valeur d'expertise. Le prix payé à l'époque ne sert qu'à la demande de crédit |
+| **Non connu** | vous ne le savez pas encore | le pré-scoring n'est *pas entièrement vérifié* et le demande |
+
+Pour un autre objet qu'un achat, la question n'apparaît pas : le client possède alors déjà le deuxième bien, et c'est sa valeur d'expertise qui compte.
+
+### Un bien mis en location
+
+Si le client met en location le bien qu'il finance, indiquez-le à l'étape 4 avec deux questions :
+
+| Ce que fait le client | *Location partielle* | *L'emprunteur occupe lui-même une entité* |
+|---|---|---|
+| y habite | Non | la question disparaît |
+| y habite et loue une partie | Oui | Oui |
+| loue le bien entier | Oui | Non |
+
+Pour un bien entièrement mis en location, **Record** accepte au maximum 80 % de la valeur, au lieu de 90 %. Au-dessus de 80 %, Record demande donc toujours si le bien
+est loué. Les autres banques posent leurs propres conditions. CrediMatch ne les vérifie pas encore toutes : pour un bien entièrement loué, vérifiez-les auprès de la
+banque.
+
 ### En cas de construction neuve
 
 Si vous choisissez *Construction neuve* à l'étape 1, trois champs changent de nom, car ils portent alors autre chose :
@@ -103,14 +129,30 @@ Si vous choisissez *Construction neuve* à l'étape 1, trois champs changent de 
 |---|---|---|
 | *prix ou valeur du terrain* | 4 | ce que le terrain coûte ou vaut. Pour un achat sur plan : la part du prix pour le terrain |
 | *coût de construction (TVAC, architecte et raccordements)* | 5 | ce que la construction coûte. Pour un achat sur plan : la part du prix pour le bâtiment |
-| *valeur du bien achevé (expertise)* | 5 | la valeur issue de l'expertise, s'il y en a une. Sinon, laissez le champ vide |
+| *valeur du bien achevé (expertise)* | 5 | la valeur issue de l'expertise, s'il y en a une. Sinon, laissez le champ vide. Une banque qui en a besoin, comme [Record](#travaux-et-construction-neuve-chez-record), la demande alors |
 
-À l'étape 4, à *dispense de certificat PEB*, choisissez **construction neuve** pour le bien à construire : il n'y a pas encore de PEB. Un deuxième bien en garantie n'est pas une construction neuve : vous y saisissez l'expertise et le PEB comme d'habitude.
+À l'étape 4, à *dispense de certificat PEB*, choisissez **construction neuve** pour le bien à construire : il n'a pas encore de certificat. Si une banque demande tout de même le chiffre du PEB, saisissez le score attendu. Un deuxième bien en garantie n'est pas une construction neuve : vous y saisissez l'expertise et le PEB comme d'habitude.
 
 Les autres choix de cette dispense sont *bien sans PEB*, *sortie d'indivision* et *acquis avant l'obligation PEB*. La banque ne demande alors pas de certificat, mais peut encore demander le chiffre du PEB.
 
 !!! note "Toutes les banques ne calculent pas de la même façon"
     Chez une banque, le terrain et le coût de construction suffisent ; une autre demande en plus une expertise et le PEB. La liste de ce qui manque encore indique ce qu'il faut par banque. Toutes les banques n'acceptent pas la construction en gestion propre.
+
+### Travaux et construction neuve chez Record
+
+Pour un achat avec travaux, une rénovation ou une construction neuve, **Record** examine deux quotités. Les deux doivent rester sous la limite.
+
+| Quotité | Le crédit | La valeur |
+|---|---|---|
+| **à l'acte** | ce qui est libéré à l'acte : le crédit demandé sans les travaux | la valeur actuelle |
+| **après travaux** | le crédit entier | la valeur après travaux |
+
+Un exemple : un bien de 200 000 €, des travaux de 60 000 €, un crédit de 220 000 € et une valeur après travaux de 260 000 €. À l'acte, 160 000 € sont libérés, soit
+80 % de 200 000 €. Après les travaux, c'est 220 000 € sur 260 000 €, soit 84,6 %.
+
+Sur la carte de Record, la quotité est la plus élevée des deux, avec les deux chiffres en dessous : *à l'acte 80,0 % · après travaux 84,6 %*. Saisissez donc aussi, à
+l'étape 5, la *valeur après travaux*, telle que l'expert la détermine. Pour une construction neuve, ce champ s'appelle *valeur du bien achevé*. Sans cette valeur, le
+dossier n'est *pas entièrement vérifié* chez Record.
 
 ### Un crédit-pont
 
@@ -131,7 +173,8 @@ signifie « pas de crédit-pont ».
   80 à 85 % pour un bien mixte ou un immeuble de rapport) et les emprunteurs. L'intérêt mensuel compte dans le taux d'endettement. Une hypothèque sur le bien à
   vendre doit être reprise dans le crédit-pont.
 - **Record** évalue la durée (12 mois ; avec travaux, la période de prélèvement s'y ajoute, comptée au maximum 24 mois), le maximum de 90 % de la valeur du bien
-  à vendre (en Light avec l'intérêt sur 24 mois), et la quotité à l'acte : le crédit plus le crédit-pont par rapport à la valeur des deux biens, au maximum 90 %.
+  à vendre (en Light avec l'intérêt sur 24 mois), et la quotité tant que l'ancien bien n'est pas vendu : le crédit plus le crédit-pont par rapport à la valeur des
+  deux biens, au maximum 90 %, ou 80 % si le nouveau bien est entièrement mis en location. Avec des travaux, Record vérifie cela à l'acte et après les travaux.
   Avec un crédit-pont classique, l'intérêt mensuel compte dans le taux d'endettement, et Record vérifie à nouveau le taux d'endettement et la marge de confort
   pour après la vente : sans l'intérêt et sans le loyer du bien vendu. Sans taux propre, CrediMatch calcule avec le tarif 3/3/3 de Record à votre quotité, plus
   le supplément pour le crédit-pont.
@@ -142,14 +185,14 @@ signifie « pas de crédit-pont ».
   tarifaire de la semaine.
 - **Une banque qui n'évalue pas encore le crédit-pont** reçoit **appréciation humaine**, avec la raison. Ainsi, aucune banque ne donne un résultat comme s'il n'y
   avait pas de crédit-pont.
-- Le crédit-pont ne compte pas dans la quotité ordinaire : celle-ci porte sur le crédit à long terme et le nouveau bien. Record vérifie en outre la quotité à
-  l'acte, crédit-pont compris.
+- Le crédit-pont ne compte pas dans la quotité ordinaire : celle-ci porte sur le crédit à long terme et le nouveau bien. Record vérifie en outre la quotité
+  avec le crédit-pont compris.
 
 ### L'estimation des frais d'acquisition
 
 À l'étape 5, CrediMatch estime les frais d'acquisition selon les tarifs des notaires. Vous voyez les droits d'enregistrement, les honoraires du notaire, les frais du crédit, les frais administratifs et la TVA, avec le total en dessous.
 
-1. Remplissez l'objet, le bien avec sa province et son prix d'achat, *logement propre et unique* et le crédit demandé. S'il manque quelque chose, l'estimation le demande.
+1. Remplissez l'objet, le bien avec sa province et son prix d'achat, *logement propre et unique* et le crédit demandé. S'il manque quelque chose, l'estimation le demande. Pour un [deuxième bien](#un-deuxieme-bien), elle demande aussi s'il est acheté en même temps.
 2. Cliquez sur **Reprendre dans le dossier**. Le total arrive dans le champ *frais d'acquisition*, et vous pouvez encore le modifier ensuite.
 3. Si le montant du dossier diffère de l'estimation, l'écran l'indique.
 
@@ -200,6 +243,18 @@ Un champ vide signifie **non connu**. Le pré-scoring indique alors la donnée m
   Si vous choisissez *Aucun* alors que quelque chose s'applique, le résultat peut être trop favorable.
 - Un montant nul se saisit **0**. S'il n'y a pas de travaux, saisissez **0** aux travaux : vide signifie que les
   travaux ne sont pas connus. C'est aussi indiqué sous le champ.
+
+### Saisir un taux, et choisir dans une liste
+
+**Un taux ou une partie privée** se saisit en pour cent : **3,5** pour 3,5 %. Le champ ajoute le signe %. Un taux se situe entre 0,1 % et 20 %. Si vous saisissez une
+valeur impossible, le champ indique ce qui est possible, et CrediMatch n'enregistre et ne calcule qu'une fois la valeur corrigée. Si vous ne connaissez pas le taux,
+laissez le champ vide : chaque banque calcule alors avec son propre tarif.
+
+**Dans une liste**, vous cherchez une partie du nom, avec ou sans accents. Pour un pays, les six pays les plus fréquents figurent en haut, puis tous les autres par
+ordre alphabétique. Vous choisissez toujours dans la liste : le champ n'accepte pas un texte qui n'y figure pas.
+
+Pour un **prêteur** seulement, vous pouvez aussi indiquer un nom vous-même. Choisissez **un autre prêteur** et saisissez le nom dans le champ en dessous. Ce nom figure
+aussi sur la [demande de crédit](#la-demande-de-credit).
 
 ### L'aperçu du plan financier
 
@@ -281,12 +336,19 @@ Ce qui reste ne contient aucune donnée sur la personne concernée : le journal 
 ### Enregistrer
 
 Le dossier est enregistré chaque fois que vous passez à une autre étape : avec **Suivant**, avec **Précédent** ou en
-cliquant sur la barre des étapes. En bas, vous voyez l'heure du dernier enregistrement. Si vous voulez rester sur une
-étape, cliquez sur **Enregistrer**.
+cliquant sur la barre des étapes. Sous chaque étape, vous lisez où en est l'enregistrement : *enregistré à* avec l'heure, ou *pas encore
+enregistré* dès que vous modifiez quelque chose. Si vous voulez rester sur une étape, cliquez sur **Enregistrer**.
 
 Si l'enregistrement échoue, par exemple parce que la description est vide, vous passez quand même à l'étape choisie. Ce
 que vous avez saisi reste, et le message reste en haut jusqu'à ce que l'enregistrement réussisse. Si vous quittez le
 dossier avec des modifications non enregistrées, l'écran vous demande d'abord si vous voulez vraiment partir.
+
+**En cas de panne**, le message indique que l'enregistrement n'a pas réussi. Laissez l'écran ouvert : ce que vous avez saisi y est toujours. Cliquez un peu plus tard à
+nouveau sur **Enregistrer**.
+
+**Si votre connexion est brièvement interrompue**, CrediMatch affiche une fenêtre jusqu'à ce que la connexion soit rétablie. Ne rechargez pas la page entre-temps. Ce
+que vous avez saisi reste en place. Ce que vous avez choisi pendant l'interruption dans une liste, avec un bouton ou dans le calendrier, vous le choisissez à nouveau.
+Vérifiez ensuite sous l'étape si tout est enregistré.
 
 ## Pré-scoring et simulations
 
@@ -302,7 +364,8 @@ Chaque banque reçoit une carte ; les banques figurent côte à côte, pour que 
 
 - le **résultat**, en grand en haut, avec la version des règles et la date jusqu'à laquelle elles sont vérifiées ;
 - trois chiffres clés, tels que cette banque les calcule : la **quotité**, le **taux d'endettement** et le **solde après
-  toutes les charges**, avec le minimum vital en dessous. Si la banque ne peut pas encore calculer un chiffre, un tiret
+  toutes les charges**, avec le minimum vital en dessous. Pour des travaux ou une construction neuve, [Record](#travaux-et-construction-neuve-chez-record)
+  affiche deux quotités. Si la banque ne peut pas encore calculer un chiffre, un tiret
   apparaît avec une raison courte, et la partie déjà connue. L'explication complète figure sous **Ce qui pèse sur le
   résultat** ;
 - le **taux** de cette banque, avec la mensualité et vos choix (voir [Le taux par banque](#le-taux-par-banque)) ;
@@ -472,6 +535,14 @@ CrediMatch note bien que vous avez établi une demande, pour quelle banque et po
     manquent** indique lesquelles. Cliquez sur **vers l'étape …** et complétez-les. Revenez ensuite à l'étape
     **Pré-scoring** et cliquez à nouveau sur **Pré-scoring** : la barre des étapes montre déjà quelles étapes manquent
     encore de quelque chose.
+
+!!! warning "Un achat avec deux biens n'est entièrement vérifié chez aucune banque"
+    Indiquez à l'étape 4, pour le bien 2, si le client l'achète en même temps. Sans cette réponse, les banques ne savent pas si c'est le prix ou la valeur
+    d'expertise qui compte (voir [Un deuxième bien](#un-deuxieme-bien)).
+
+!!! warning "Un bien loué reçoit un résultat trop favorable"
+    Vérifiez l'étape 4. Si le client loue le bien entier, *Location partielle* est sur **Oui** et *L'emprunteur occupe lui-même une entité* sur **Non**. Avec
+    *Location partielle* sur **Non**, les banques vérifient comme si le client y habitait lui-même.
 
 !!! warning "Toutes les banques affichent le même taux"
     Un taux figure à l'étape 5 : il l'emporte pour chaque banque. Videz-le pour calculer avec le tarif de chaque banque.
