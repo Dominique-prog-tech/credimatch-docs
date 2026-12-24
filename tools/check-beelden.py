@@ -40,8 +40,7 @@ BRON = pathlib.Path("docs")
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site")
 
 # Een bodem op de SCAN: zo veel pagina's met beelden moet de zeef minstens vinden. Overgenomen uit cleanops-docs
-# (daar 100, gemeten 106 op 26/10/2026). ⚠️ Bij CrediMatch staat er op 31/10/2026 nog GEEN enkel beeld: deze controle
-# draait daarom nog niet in deploy.yml. Zet ze erin bij de eerste schermafdruk, en verhoog dit getal bij elke beeldronde.
+# (daar 100, gemeten 106 op 26/10/2026). Draait sinds 2/11/2026 in deploy.yml. Verhoog dit getal bij elke beeldronde.
 # Zakt het daaronder, dan is de zeef stuk — of zijn er echt pagina's weg, en dan hoort iemand dat te weten.
 MIN_PAGINAS = 18   # gemeten op 2/11/2026: 9 pagina's in NL en FR. Verhogen bij elke beeldronde.
 

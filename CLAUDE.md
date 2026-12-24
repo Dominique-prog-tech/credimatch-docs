@@ -59,9 +59,9 @@ ontbreekt het nog, dan markeer je de plek met `<!-- AFBEELDING: … -->`.
 |---|---|---|
 | ~~De uitrol bij een push~~ | ✅ gedaan 1/11/2026 | repo publiek, Pages aan (GitHub Actions, `docs.credimatch.be`), `if:` weg |
 | ~~`robots.txt` open + sitemap~~ | ✅ gedaan 30/11/2026, op Dominiques woord | `Allow: /` en de `Sitemap:`-regel |
-| Plausible (bezoekcijfers) | bij het live zetten | eigen site in Plausible voor `docs.credimatch.be`; NIET het script van een andere site overnemen, anders tellen de bezoeken daar |
+| Plausible (bezoekcijfers) → werkpunt **CMA-157** | de site is live sinds 1/11/2026; wacht op een eigen site in Plausible (maakt Dominique aan) | eigen site in Plausible voor `docs.credimatch.be`; NIET het script van een andere site overnemen, anders tellen de bezoeken daar |
 | ~~De beeldcontrole~~ | ✅ aan sinds 2/11/2026 | `tools/check-beelden.py site` in `deploy.yml`; `MIN_PAGINAS` verhogen bij elke beeldronde |
-| Films en de pagina "Video's" | bij de eerste film | de gedeelde hook `_appkit/tools/filmgenerator/films_hook.py`, het repo-geheim `ADM_APPKIT_LEZEN`, de filmcontrole, `extra.bunny_library`, de film-CSS |
+| Films en de pagina "Video's" → werkpunt **CMA-157** | bij de eerste film | de gedeelde hook `_appkit/tools/filmgenerator/films_hook.py`, het repo-geheim `ADM_APPKIT_LEZEN`, de filmcontrole, `extra.bunny_library`, de film-CSS |
 
 ## Live zetten (op Dominiques woord)
 1. De repo **publiek** zetten (zoals de drie andere; GitHub Pages op een gratis account vraagt dat).
