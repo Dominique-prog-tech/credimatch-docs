@@ -78,7 +78,6 @@ U ziet enkel de velden die bij uw keuzes horen:
 | **Rentetype** (stap 5) | bij een vaste rente vervalt de maximale rentevoet |
 | **Doel** (stap 1) | de vragen over een herfinanciering in stap 6 staan er enkel bij het doel *Herfinanciering*. In stap 4 staan de *jaren sinds de aankoop* enkel bij *Verbouwing*, en de *jaren sinds de aankoop van de grond* enkel bij *Nieuwbouw*. De vraag of een [tweede pand](#een-tweede-pand) mee aangekocht wordt, staat er enkel bij een aankoop |
 | **EPC-attest aanwezig** (stap 4, per pand) | bij *Ja* vervalt de vrijstelling van het EPC-attest |
-| **Gedeeltelijke verhuur** (stap 4) | bij *Nee* vervalt de vraag of de kredietnemer zelf een entiteit bewoont (zie [Een verhuurd pand](#een-verhuurd-pand)) |
 
 Hebt u nog niets gekozen, dan staan alle velden er. Een veld dat u al invulde, blijft staan, ook als u uw keuze wijzigt. Vraagt een bank toch een gegeven dat verborgen is, dan verschijnt het veld bij de aanvrager, het krediet of het pand waar het ontbreekt.
 
@@ -107,16 +106,27 @@ Bij een ander doel dan een aankoop staat de vraag er niet: de klant heeft het tw
 
 ### Een verhuurd pand
 
-Verhuurt de klant het pand dat hij financiert, zeg dat dan in stap 4 met twee vragen:
+In stap 4 staat één vraag over het pand van het krediet (pand 1): **Wat doet de klant met het pand?**
 
-| Wat de klant doet | *Gedeeltelijke verhuur* | *Kredietnemer bewoont zelf een entiteit* |
-|---|---|---|
-| woont er zelf | Nee | de vraag vervalt |
-| woont er en verhuurt een deel | Ja | Ja |
-| verhuurt het hele pand | Ja | Nee |
+| Uw antwoord | Wanneer u het kiest |
+|---|---|
+| **De klant gebruikt het zelf** | hij gaat er wonen, of het wordt zijn tweede verblijf |
+| **De klant woont er en verhuurt een deel** | bijvoorbeeld een studio of een handelspand in hetzelfde gebouw |
+| **De klant verhuurt het volledig** | hij woont er zelf niet |
+| **Niet gekend** | u weet het nog niet. CrediMatch toetst dan alsof de klant het pand zelf gebruikt, en een bank die het moet weten, vraagt het |
 
-**Record** laat voor een pand dat volledig verhuurd wordt hoogstens 80 % van de waarde toe, in plaats van 90 %. Boven 80 % vraagt Record dus altijd of het pand
-verhuurd wordt. Andere banken stellen hun eigen voorwaarden. CrediMatch toetst die nog niet allemaal: kijk ze bij een volledig verhuurd pand na bij de bank.
+Op de kaart van elke bank staat waarmee er getoetst is, bijvoorbeeld *volledig verhuurd*.
+
+Een pand dat volledig verhuurd wordt, behandelt elke bank anders:
+
+- **Record** toetst CrediMatch met de regels voor een verhuurd pand: hoogstens 80 % van de waarde in plaats van 90 %, hoogstens 25 jaar, en een EPC van hoogstens
+  300 kWh/m², zo nodig na energiebesparende werken. De notariskosten betaalt de klant met eigen middelen. Is er bij de akte nog geen huur, dan vraagt Record een geldpand.
+- **Elantis** heeft voor een verhuurd pand een ander krediet. CrediMatch toetst dat nog niet: u krijgt **menselijk oordeel**.
+- **Een andere bank waarvan CrediMatch de regels voor verhuur nog niet kent**, krijgt ook **menselijk oordeel**, met de reden onder het oordeel.
+
+Staat er *Dit is de rente voor een eigen woning* onder de rente, dan kan de bank voor een verhuurd pand een andere rente vragen. Kijk ze na bij de bank.
+
+Vult u **huurinkomsten** in, doe dat dan per maand, en enkel voor gewone verhuur op lange termijn in België. Huur van familie of van de eigen vennootschap telt niet mee.
 
 ### Bij nieuwbouw
 
@@ -198,6 +208,10 @@ Bij werken of een herfinanciering ziet u enkel de kosten van het krediet. Bij ni
 !!! note "Een raming, geen afrekening"
     De notaris maakt de afrekening. Verminderingen zoals de meeneembaarheid zitten er niet in. Het oordeel van de banken hangt bijna nooit van dit bedrag af.
 
+!!! note "Vlaanderen: 3 % vanaf 1 januari 2027"
+    Voor de enige eigen woning in Vlaanderen zijn de registratierechten 2 % als het compromis van vóór 1 januari 2027 is, en 3 % vanaf die dag. CrediMatch rekent met het
+    tarief van vandaag. Onder de raming staat wat het andere tarief is, met het verschil in euro.
+
 ### Wat de stappenbalk u vertelt
 
 Elke stap in de balk toont of er bij de banken nog iets ontbreekt:
@@ -240,6 +254,19 @@ Een leeg veld betekent **niet gekend**. De prescoring zegt dan welk gegeven ontb
   Kiest u *Geen* terwijl er toch iets van toepassing is, dan kan het oordeel te mild zijn.
 - Een bedrag dat nul is, vult u in als **0**. Zijn er geen werken, vul dan **0** in bij de werken: leeg betekent dat de
   werken niet gekend zijn. Dat staat ook onder het veld.
+
+### Als een getal of een datum niet klopt
+
+**Wat niet kan**, staat in het rood onder het veld: een negatief bedrag, een looptijd buiten 1 tot 40 jaar, een geboortedatum in de toekomst of een verkeerd jaartal. CrediMatch bewaart en
+rekent pas als u het aanpast. Kent u het nog niet, laat het veld dan leeg. Enkel een EPC kan negatief zijn.
+
+**Wat vreemd is maar wel kan**, staat onder **Klopt dit?**. Dat houdt niets tegen. CrediMatch vraagt het bijvoorbeeld bij:
+
+- een inkomen of een huur per maand die eerder op een bedrag per jaar lijkt;
+- een aanvrager jonger dan 18 of ouder dan 85;
+- een krediet dat veel hoger is dan de waarde van het pand met de werken;
+- kredieten die afgelost worden en samen meer zijn dan het gevraagde krediet;
+- een pand dat verkocht wordt, zonder overbruggingskrediet.
 
 ### Een rente typen, en kiezen uit een lijst
 
@@ -358,6 +385,8 @@ Wat blijft staan, bevat geen gegevens over de betrokkene: in het actielogboek st
 Per bank krijgt u een kaart; de banken staan naast elkaar, zodat u ze kunt vergelijken. Op elke kaart:
 
 - het **oordeel**, groot bovenaan, met de versie van de regels en tot wanneer ze nagekeken zijn;
+- bij een weigering of een menselijk oordeel meteen daaronder de **reden**;
+- het bedrag, de looptijd en het gebruik van het pand **waarmee er getoetst is**;
 - drie kerncijfers, zoals die bank ze rekent: de **quotiteit**, de **schuldratio** en het **saldo na alle lasten**,
   met het bestaans- of levensminimum eronder. Bij werken of nieuwbouw toont [Record](#werken-en-nieuwbouw-bij-record) twee quotiteiten. Kan de bank een cijfer nog niet berekenen, dan staat er een streep met een
   korte reden, en het deel dat al gekend is. De volledige uitleg staat bij **Wat weegt op het oordeel**;
@@ -370,11 +399,14 @@ Per bank krijgt u een kaart; de banken staan naast elkaar, zodat u ze kunt verge
 |---|---|
 | positief | geen enkele regel houdt het dossier tegen |
 | positief onder voorwaarden | het kan, onder een voorwaarde die bij de regel staat |
-| menselijk oordeel | de bank beoordeelt dit zelf: haar regels laten het open of zeggen er niets over |
+| menselijk oordeel | de bank beoordeelt dit zelf: haar regels laten het open of zeggen er niets over, of CrediMatch toetst het bij die bank nog niet |
 | niet volledig getoetst | er ontbreekt een gegeven, of iets wat CrediMatch niet kan toetsen: de reden staat erbij |
 | weigering | een regel van de bank sluit het dossier uit |
 
 Rekenen bewaart niets en wijzigt het dossier niet. Een prescoring is een indicatie: de bank beslist.
+
+Staat er iets in het dossier waar de regels van een bank niets over zeggen, dan geeft CrediMatch bij die bank **menselijk oordeel**, nooit een positief oordeel. Dat geldt voor een
+overbruggingskrediet, een pand dat volledig verhuurd wordt, een collectieve schuldenregeling die nog loopt, geleende eigen middelen, speciale risico's en een pand buiten België.
 
 ### Een krediet in meerdere schijven
 
@@ -529,8 +561,15 @@ CrediMatch noteert wel dat u een aanvraag opmaakte, voor welke bank en bij welk 
     (zie [Een tweede pand](#een-tweede-pand)).
 
 !!! warning "Een verhuurd pand krijgt een te gunstig oordeel"
-    Kijk stap 4 na. Verhuurt de klant het hele pand, dan staat *Gedeeltelijke verhuur* op **Ja** en *Kredietnemer bewoont zelf een entiteit* op **Nee**. Met
-    *Gedeeltelijke verhuur* op **Nee** toetsen de banken alsof de klant er zelf woont.
+    Kijk in stap 4 het antwoord op *Wat doet de klant met het pand?* na. Staat het leeg of op **De klant gebruikt het zelf**, dan toetsen de banken alsof de klant er
+    zelf woont. In een dossier van vroeger kan dat verkeerd staan (zie [Een verhuurd pand](#een-verhuurd-pand)).
+
+!!! warning "CrediMatch bewaart of rekent niet"
+    Er staat ergens een getal of een datum die niet kan. De melding noemt het veld, en bij welke aanvrager, last of schijf of bij welk pand het staat
+    (zie [Als een getal of een datum niet klopt](#als-een-getal-of-een-datum-niet-klopt)).
+
+!!! warning "Bij één bank staat dat het dossier niet te rekenen is"
+    De andere banken rekenen gewoon. Kijk na of er een vreemd getal of een vreemde datum in het dossier staat. Vindt u niets, meld het dan met de knop rechtsboven.
 
 !!! warning "Alle banken tonen dezelfde rente"
     In stap 5 staat een rente: die wint bij elke bank. Maak ze leeg om met het tarief van elke bank te rekenen.

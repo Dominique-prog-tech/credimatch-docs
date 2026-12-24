@@ -84,6 +84,7 @@ Content-Type: application/json
 
 - Les codes du dossier sont celles de `GET /api/v1/woordenlijst`.
 - **Une valeur doit être exacte.** Pour une donnée avec `waarden`, l'API n'accepte que ces valeurs. Avec `formaat: landcode`, c'est un code pays en majuscules, comme `BE`. `Bediende` ou `be` donne un `400`, aussi à l'enregistrement d'un dossier. Si aucune valeur ne convient, omettez la donnée.
+- **Un nombre ou une date impossible donne un `400` :** un nombre négatif (sauf pour `epc`), une durée en dehors de 1 à 40 ans, une date de naissance dans le futur, un taux de `3.5` au lieu de `0.035`. La liste des problèmes indique où, par exemple `lasten[0].maandlast`. Cela vaut aussi pour l'enregistrement d'un dossier.
 - **Le premier bien de `panden` est le bien que le crédit finance.** Si vous envoyez un autre bien lors d'un achat, indiquez pour ce bien avec `mee_aangekocht` si le client l'achète en même temps (`true`) ou s'il le possède déjà et le donne en garantie (`false`). Sans cette réponse, le résultat est *niet volledig getoetst*.
 - **Un taux et une part sont des fractions :** `0.035` vaut 3,5 %.
 - Si un prêteur ne figure pas parmi les `waarden`, envoyez `andere`.

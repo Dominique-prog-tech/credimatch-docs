@@ -80,7 +80,6 @@ Vous ne voyez que les champs liés à vos choix :
 | **Type de taux** (étape 5) | avec un taux fixe, le taux maximal disparaît |
 | **Objet** (étape 1) | les questions sur un refinancement à l'étape 6 n'apparaissent que pour l'objet *Refinancement*. À l'étape 4, les *années depuis l'achat* n'apparaissent que pour *Rénovation*, et les *années depuis l'achat du terrain* que pour *Construction neuve*. La question de savoir si un [deuxième bien](#un-deuxieme-bien) est acheté en même temps n'apparaît que pour un achat |
 | **Certificat PEB disponible** (étape 4, par bien) | avec *Oui*, la dispense de certificat PEB disparaît |
-| **Location partielle** (étape 4) | avec *Non*, la question de savoir si l'emprunteur occupe lui-même une entité disparaît (voir [Un bien mis en location](#un-bien-mis-en-location)) |
 
 Tant que vous n'avez rien choisi, tous les champs sont affichés. Un champ déjà rempli reste affiché, même si vous modifiez votre choix. Si une banque demande tout de même une donnée masquée, le champ apparaît chez le demandeur, pour le crédit ou pour le bien concerné.
 
@@ -109,17 +108,28 @@ Pour un autre objet qu'un achat, la question n'apparaît pas : le client possèd
 
 ### Un bien mis en location
 
-Si le client met en location le bien qu'il finance, indiquez-le à l'étape 4 avec deux questions :
+À l'étape 4, une seule question porte sur le bien du crédit (bien 1) : **Que fait le client du bien ?**
 
-| Ce que fait le client | *Location partielle* | *L'emprunteur occupe lui-même une entité* |
-|---|---|---|
-| y habite | Non | la question disparaît |
-| y habite et loue une partie | Oui | Oui |
-| loue le bien entier | Oui | Non |
+| Votre réponse | Quand la choisir |
+|---|---|
+| **Le client l'utilise lui-même** | il va y habiter, ou ce sera sa seconde résidence |
+| **Le client y habite et en loue une partie** | par exemple un studio ou un commerce dans le même bâtiment |
+| **Le client le loue entièrement** | il n'y habite pas lui-même |
+| **Non connu** | vous ne le savez pas encore. CrediMatch vérifie alors comme si le client utilisait le bien lui-même, et une banque qui doit le savoir le demande |
 
-Pour un bien entièrement mis en location, **Record** accepte au maximum 80 % de la valeur, au lieu de 90 %. Au-dessus de 80 %, Record demande donc toujours si le bien
-est loué. Les autres banques posent leurs propres conditions. CrediMatch ne les vérifie pas encore toutes : pour un bien entièrement loué, vérifiez-les auprès de la
-banque.
+La carte de chaque banque indique avec quoi le contrôle a été fait, par exemple *loué entièrement*.
+
+Chaque banque traite autrement un bien loué entièrement :
+
+- **Record** : CrediMatch applique les règles pour un bien loué : au maximum 80 % de la valeur au lieu de 90 %, au maximum 25 ans, et un PEB de 300 kWh/m² au maximum, au
+  besoin après des travaux économiseurs d'énergie. Le client paie les frais de notaire avec ses fonds propres. S'il n'y a pas encore de loyer à l'acte, Record demande un gage-espèces.
+- **Elantis** a un autre crédit pour un bien loué. CrediMatch ne le vérifie pas encore : vous obtenez **appréciation humaine**.
+- **Une autre banque dont CrediMatch ne connaît pas encore les règles pour la location** reçoit aussi **appréciation humaine**, avec la raison sous le résultat.
+
+Si *C'est le taux pour une habitation propre* figure sous le taux, la banque peut demander un autre taux pour un bien loué. Vérifiez-le auprès de la banque.
+
+Si vous complétez des **revenus locatifs**, indiquez-les par mois, et uniquement pour la location classique à long terme en Belgique. Le loyer payé par la famille ou par la propre
+société du client ne compte pas.
 
 ### En cas de construction neuve
 
@@ -201,6 +211,10 @@ Pour des travaux ou un refinancement, vous ne voyez que les frais du crédit. Po
 !!! note "Une estimation, pas un décompte"
     Le notaire établit le décompte. Les réductions comme la reportabilité n'y sont pas comprises. Le résultat des banques ne dépend presque jamais de ce montant.
 
+!!! note "Flandre : 3 % à partir du 1er janvier 2027"
+    Pour l'unique habitation propre en Flandre, les droits d'enregistrement sont de 2 % si le compromis date d'avant le 1er janvier 2027, et de 3 % à partir de ce jour. CrediMatch
+    calcule avec le taux d'aujourd'hui. Sous l'estimation figure l'autre taux, avec la différence en euros.
+
 ### Ce que la barre des étapes vous indique
 
 Chaque étape de la barre montre s'il manque encore quelque chose aux banques :
@@ -243,6 +257,19 @@ Un champ vide signifie **non connu**. Le pré-scoring indique alors la donnée m
   Si vous choisissez *Aucun* alors que quelque chose s'applique, le résultat peut être trop favorable.
 - Un montant nul se saisit **0**. S'il n'y a pas de travaux, saisissez **0** aux travaux : vide signifie que les
   travaux ne sont pas connus. C'est aussi indiqué sous le champ.
+
+### Si un nombre ou une date n'est pas correct
+
+**Ce qui est impossible** est signalé en rouge sous le champ : un montant négatif, une durée en dehors de 1 à 40 ans, une date de naissance dans le futur ou une année erronée. CrediMatch
+n'enregistre et ne calcule qu'une fois la valeur corrigée. Si vous ne la connaissez pas encore, laissez le champ vide. Seul un PEB peut être négatif.
+
+**Ce qui est inhabituel mais possible** figure sous **Est-ce correct ?**. Cela ne bloque rien. CrediMatch pose par exemple la question pour :
+
+- un revenu ou un loyer par mois qui ressemble plutôt à un montant par an ;
+- un demandeur de moins de 18 ans ou de plus de 85 ans ;
+- un crédit bien plus élevé que la valeur du bien, travaux compris ;
+- des crédits à rembourser qui dépassent ensemble le crédit demandé ;
+- un bien qui est vendu, sans crédit-pont.
 
 ### Saisir un taux, et choisir dans une liste
 
@@ -363,6 +390,8 @@ Vérifiez ensuite sous l'étape si tout est enregistré.
 Chaque banque reçoit une carte ; les banques figurent côte à côte, pour que vous puissiez les comparer. Sur chaque carte :
 
 - le **résultat**, en grand en haut, avec la version des règles et la date jusqu'à laquelle elles sont vérifiées ;
+- pour un refus ou une appréciation humaine, la **raison** juste en dessous ;
+- le montant, la durée et l'usage du bien **avec lesquels le contrôle a été fait** ;
 - trois chiffres clés, tels que cette banque les calcule : la **quotité**, le **taux d'endettement** et le **solde après
   toutes les charges**, avec le minimum vital en dessous. Pour des travaux ou une construction neuve, [Record](#travaux-et-construction-neuve-chez-record)
   affiche deux quotités. Si la banque ne peut pas encore calculer un chiffre, un tiret
@@ -378,11 +407,14 @@ Chaque banque reçoit une carte ; les banques figurent côte à côte, pour que 
 |---|---|
 | positif | aucune règle ne bloque le dossier |
 | positif sous conditions | c'est possible, sous une condition indiquée à la règle |
-| appréciation humaine | la banque juge elle-même ce cas : ses règles le laissent ouvert ou n'en disent rien |
+| appréciation humaine | la banque juge elle-même ce cas : ses règles le laissent ouvert ou n'en disent rien, ou CrediMatch ne le vérifie pas encore chez cette banque |
 | pas entièrement vérifié | il manque une donnée, ou quelque chose que CrediMatch ne peut pas vérifier : la raison est indiquée |
 | refus | une règle de la banque exclut le dossier |
 
 Le calcul n'enregistre rien et ne modifie pas le dossier. Un pré-scoring est une indication : la banque décide.
+
+Si le dossier contient quelque chose dont les règles d'une banque ne disent rien, CrediMatch donne pour cette banque **appréciation humaine**, jamais un résultat positif. Cela vaut pour un
+crédit-pont, un bien loué entièrement, un règlement collectif de dettes encore en cours, des fonds propres empruntés, des risques spéciaux et un bien situé hors de Belgique.
 
 ### Un crédit en plusieurs tranches
 
@@ -541,8 +573,15 @@ CrediMatch note bien que vous avez établi une demande, pour quelle banque et po
     d'expertise qui compte (voir [Un deuxième bien](#un-deuxieme-bien)).
 
 !!! warning "Un bien loué reçoit un résultat trop favorable"
-    Vérifiez l'étape 4. Si le client loue le bien entier, *Location partielle* est sur **Oui** et *L'emprunteur occupe lui-même une entité* sur **Non**. Avec
-    *Location partielle* sur **Non**, les banques vérifient comme si le client y habitait lui-même.
+    Vérifiez à l'étape 4 la réponse à *Que fait le client du bien ?*. Si elle est vide ou sur **Le client l'utilise lui-même**, les banques vérifient comme si le client
+    y habitait lui-même. Dans un dossier plus ancien, cette réponse peut être erronée (voir [Un bien mis en location](#un-bien-mis-en-location)).
+
+!!! warning "CrediMatch n'enregistre pas ou ne calcule pas"
+    Un nombre ou une date est impossible quelque part. Le message cite le champ, et le demandeur, la charge, la tranche ou le bien concerné
+    (voir [Si un nombre ou une date n'est pas correct](#si-un-nombre-ou-une-date-nest-pas-correct)).
+
+!!! warning "Une banque indique que le dossier ne peut pas être calculé"
+    Les autres banques calculent normalement. Vérifiez si le dossier contient un nombre ou une date inhabituels. Si vous ne trouvez rien, signalez-le avec le bouton en haut à droite.
 
 !!! warning "Toutes les banques affichent le même taux"
     Un taux figure à l'étape 5 : il l'emporte pour chaque banque. Videz-le pour calculer avec le tarif de chaque banque.
