@@ -156,6 +156,10 @@ hooks:
   # Zonder deze hook voegt mkdocs-static-i18n beide talen samen tot één index. Gedeeld door de vier handleidingen;
   # woont in adm-appkit/tools/docs-site (lokaal via de symlink _appkit, in de uitrol via de checkout in deploy.yml).
   - _appkit/tools/docs-site/zoeken_per_taal.py
+  # Het onthaal (24/12/2026): elk tabblad en elke pagina van het menu staan op de openingspagina. De lijst komt bij elke bouw uit
+  # de nav in dit bestand; per tabblad hoort er een zin in de kop van docs/index.md en docs/index.fr.md,
+  # anders weigert de bouw. Gedeeld door de vijf handleidingen: adm-appkit/docs/docs-site-vormgeving.md, "Het onthaal".
+  - _appkit/tools/docs-site/onthaal_onderwerpen.py
 
 extra:
   generator: false

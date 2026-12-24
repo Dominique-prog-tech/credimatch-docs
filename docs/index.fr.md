@@ -4,76 +4,77 @@ hide:
   - toc
 title: Manuel pour courtiers en crédit
 description: "Manuel de CrediMatch : voir par banque si un dossier de crédit est accepté et à quel taux, et introduire le dossier."
+# Per tabblad van het menu één zin. De lijst met pagina's komt vanzelf uit het menu (_appkit/tools/docs-site/onthaal_onderwerpen.py).
+onderwerpen:
+  "Tableau de bord":
+    icoon: view-dashboard-outline
+    zin: "Les dossiers ouverts, les banques qui demandent encore des données, et le taux le plus bas de ce mois."
+  "Dossiers":
+    icoon: folder-open-outline
+    zin: "Remplir un dossier, voir l'avis de chaque banque avec la raison, et établir la demande de crédit."
+  "Simulations":
+    icoon: scale-balance
+    zin: "Toutes les simulations enregistrées de vos bureaux dans une seule liste."
+  "Écran d'essai":
+    icoon: test-tube
+    zin: "Vérifier un cas fictif sans créer de dossier."
+  "Organisation":
+    icoon: office-building-outline
+    zin: "Vos bureaux et vos banques, la durée de conservation, les rôles et droits, et la sécurité de votre compte."
+  "Pour les développeurs":
+    icoon: code-tags
+    zin: "Demander un pré-scoring par banque depuis votre propre logiciel."
 ---
 
-<div class="cm-hero" markdown>
+<div class="onthaal" markdown>
+<div class="onthaal__tekst" markdown>
 
-# Documentation CrediMatch
+# Quelle banque dira oui ?
 
-Le manuel de CrediMatch, le pré-scoring et la tarification pour courtiers en crédit. Par banque, vous voyez si un
-dossier de crédit est accepté, à quel taux, et pourquoi.
+Le manuel de CrediMatch. Chaque page décrit ce que vous voyez à l'écran : le dossier, l'avis de chaque banque avec la raison, et la demande de crédit.
+
+<button class="onthaal__zoek" type="button" onclick="document.querySelector('.md-search__input').focus()">Que cherchez-vous ?</button>
+
+<div class="onthaal__knoppen" markdown>
+
+[Premiers pas](dossiers.md){ .onthaal__knop .onthaal__knop--vol }
+[Tous les sujets](#tous-les-sujets){ .onthaal__knop }
+
+</div>
+</div>
+<div class="onthaal__beeld" markdown>
+
+![Le tableau de bord de CrediMatch avec les dossiers ouverts, l'avis des banques et les dernières simulations.](images/dashboard-fr.png){ .off-glb }
+
+</div>
+</div>
+
+## Vous débutez ? Commencez par ces trois-ci
+
+<div class="begin" markdown>
+
+1.  **[Banques](banken.md)**
+
+    Choisissez avec quelles compagnies votre organisation travaille.
+
+2.  **[Dossiers](dossiers.md)**
+
+    Remplissez un dossier dans l'ordre d'un entretien avec le client, et vérifiez-le auprès des banques.
+
+3.  **[Écran d'essai](proefscherm.md)**
+
+    Vérifiez un cas fictif sans créer de dossier. Rien n'est enregistré.
 
 </div>
 
-!!! info "Le manuel suit l'application"
-    Chaque page décrit ce que vous voyez à l'écran dans CrediMatch, en néerlandais et en français. Les sujets
-    ci-dessous reçoivent leur page dès que l'écran est en service.
+## Tous les sujets { #tous-les-sujets }
 
-## Tous les sujets
+<!-- alle-onderwerpen -->
 
-<div class="grid cards" markdown>
+## Vous n'avez pas trouvé la réponse ?
 
--   :material-rocket-launch-outline: **Premiers pas**{ .cm-binnenkort }
+<div class="hulp" markdown>
 
-    ---
-
-    Vous connecter, vous repérer à l'écran, et ouvrir CrediMatch depuis CreditSoft.
-
--   :material-view-dashboard-outline: **Tableau de bord**
-
-    ---
-
-    Les chiffres clés de vos bureaux, les dossiers qui demandent votre attention, les dernières simulations et les
-    graphiques.
-
-    [Tableau de bord](dashboard.md)
-
--   :material-folder-account-outline: **Dossiers**
-
-    ---
-
-    Créer un dossier de crédit : les demandeurs, leurs revenus et charges, le bien et le crédit demandé. Les simulations
-    enregistrées figurent aussi ensemble dans une seule liste.
-
-    [Dossiers](dossiers.md) · [Simulations](simulaties.md)
-
--   :material-scale-balance: **Pré-scoring et simulations**{ .cm-binnenkort }
-
-    ---
-
-    Par banque, l'avis avec le motif par règle, le taux, et faire varier le montant ou la durée jusqu'à ce que
-    cela convienne.
-
--   :material-send-check-outline: **Introduire auprès de la banque**{ .cm-binnenkort }
-
-    ---
-
-    Transmettre le dossier à la banque choisie, et suivre le statut et les documents qu'elle renvoie.
-
--   :material-bank-outline: **Banques et pourcentages**
-
-    ---
-
-    Les banques et produits qu'utilise votre bureau, et les pourcentages convenus avec elles.
-
-    [Banques](banken.md)
-
--   :material-office-building-outline: **Bureaux et utilisateurs**
-
-    ---
-
-    Les bureaux de votre groupe, qui voit quels dossiers, et les utilisateurs du back-office.
-
-    [Bureaux](kantoren.md) · [Rôles & droits](rollen.md) · [Corbeille](prullenbak.md)
+Appelez-nous ou écrivez-nous. Le numéro de téléphone et l'adresse e-mail d'ADM-Concept figurent sur la page [Contact](https://www.adm-concept.be/fr/contact/).
 
 </div>

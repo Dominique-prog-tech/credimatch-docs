@@ -31,8 +31,11 @@ Beslist door Dominique op 1/11/2026 ("Mogen blijven"): de handleiding noemt bank
 momenteel"). Haal ze dus niet weg omdat de site ze niet noemt.
 
 ## Wat er groeit
-Enkel **klare** pagina's staan in de `nav:` van `mkdocs.yml`, per vrijgegeven scherm. Op het onthaal wordt de kaart van
-dat onderwerp dan klikbaar (de klasse `cm-binnenkort` gaat weg en er komt een link bij).
+Enkel **klare** pagina's staan in de `nav:` van `mkdocs.yml`, per vrijgegeven scherm.
+
+**De openingspagina vult zichzelf** (24/12/2026): *Alle onderwerpen* komt bij elke bouw uit de `nav:`. Een nieuwe pagina hoeft er dus
+niet bij; een nieuw **tabblad** vraagt een `icoon` en een `zin` in de kop van `index.md` en `index.fr.md`, onder `onderwerpen:`, anders
+weigert de bouw. Uitleg: `adm-appkit/docs/docs-site-vormgeving.md`, *Het onthaal*.
 
 ## De beelden (sinds 2/11/2026)
 De beelden worden **gegenereerd**, in NL en FR, zoals bij CleanOps en CreditSoft: `tools/beelden.mjs` op de gedeelde kern
