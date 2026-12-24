@@ -40,8 +40,11 @@ rechten niet wijzigen. Wie deze rol heeft, beheert uw organisatie in CrediMatch.
 
 ## Gebruikers een rol geven
 
-Klik op de rol en vink rechts, onder **Gebruikers met deze rol**, de gebruikers aan. Uitvinken neemt de rol weer af. De
-wijziging geldt meteen.
+Klik op de rol en vink rechts, onder **Gebruikers**, aan wie de rol krijgt. Uitvinken neemt de rol weer af.
+
+- **Een nieuwe rol** werkt zodra de gebruiker zich opnieuw aanmeldt.
+- **Een afgenomen rol** stopt binnen vijf minuten. Wie op dat moment aangemeld is, moet zich opnieuw aanmelden en verliest
+  wat nog niet bewaard is.
 
 ## Een rol verwijderen
 

@@ -16,7 +16,7 @@ organisation.
 
 ## Le rôle système
 
-Le rôle **Tenant-beheerder** a toujours tous les droits, y compris ceux qui s'ajoutent plus tard. Vous ne pouvez ni le
+Le rôle **Administrateur du client** a toujours tous les droits, y compris ceux qui s'ajoutent plus tard. Vous ne pouvez ni le
 supprimer ni modifier ses droits. Qui a ce rôle gère votre organisation dans CrediMatch.
 
 ## Créer un rôle
@@ -41,8 +41,11 @@ supprimer ni modifier ses droits. Qui a ce rôle gère votre organisation dans C
 
 ## Attribuer un rôle à des utilisateurs
 
-Cliquez sur le rôle et cochez à droite, sous **Utilisateurs avec ce rôle**, les utilisateurs concernés. Décocher retire
-le rôle. La modification s'applique immédiatement.
+Cliquez sur le rôle et cochez à droite, sous **Utilisateurs**, ceux qui reçoivent le rôle. Décocher retire le rôle.
+
+- **Un nouveau rôle** s'applique dès que l'utilisateur se reconnecte.
+- **Un rôle retiré** cesse de s'appliquer dans les cinq minutes. Un utilisateur connecté à ce moment doit se reconnecter
+  et perd ce qui n'est pas encore enregistré.
 
 ## Supprimer un rôle
 
