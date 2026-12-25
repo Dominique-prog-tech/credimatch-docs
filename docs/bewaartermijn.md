@@ -22,6 +22,8 @@ Klik in het menu onder **Organisatie** op **Bewaartermijn**. Iedereen ziet de te
 
 Vul een aantal maanden in en klik op **Bewaren**. De kolom **Wat er geldt** toont wat er dan van toepassing is. U ziet enkel de kantoren die u mag zien.
 
+Bewaarde iemand anders intussen een termijn, dan vraagt CrediMatch u om de pagina te herladen, zodat u die niet ongemerkt terugzet.
+
 ## Vanaf wanneer de termijn telt
 
 De termijn telt vanaf de laatste activiteit op het dossier. Dat is het laatste van drie:

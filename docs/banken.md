@@ -37,6 +37,9 @@ Dit kan de beheerder van uw organisatie, of wie het recht **Banken en instelling
 1. Vink de maatschappijen aan waarmee uw organisatie werkt, en vink uit wat u niet gebruikt.
 2. Klik op **Bewaren**.
 
+Bewaarde iemand anders intussen een wijziging op dit scherm, dan bewaart CrediMatch de uwe niet. Herlaad de pagina om de nieuwe stand te zien, en wijzig dan opnieuw wat u wilde
+wijzigen. Zo zet u niet ongemerkt terug wat een ander koos.
+
 ## De commerciële korting
 
 Per bank waarvoor vandaag een tarief geldt, staat er een rij met twee keuzes:

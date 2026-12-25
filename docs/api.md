@@ -95,6 +95,7 @@ Content-Type: application/json
   toetsdatum geldt.
 - Per bank kiest u eventueel met `tarief` een `formule`, de `voorwaardenUit` die u uitzet, en een trede `commercieel`. De codes staan in het
   antwoord, onder `formules`, `voorwaarden` en `commercieel`.
+- **Een looptijd mag een deel van een jaar zijn:** `17.5` is 210 maanden. De banken publiceren in hele jaren, dus wordt een positief oordeel dan menselijk oordeel. Telt de looptijd geen heel aantal maanden, zoals `17.3`, dan is het dossier niet volledig getoetst. Ook `looptijdJaren` in een antwoord kan dus een getal met decimalen zijn.
 - **Een schijf kan alles wat het dossier kan:** `schijf_looptijd_jaren`, `schijf_rentetype`, `schijf_aflossing`, `schijf_rentevoet` en `schijf_maximale_rentevoet`. Leeg betekent: zoals op het dossier. Per schijf kiest u de formule met `tarief.formulesPerSchijf`, in de volgorde van de schijven; `null` op een plaats is wat `formule` zegt, of wat bij het rentetype hoort.
 
 ### Het antwoord

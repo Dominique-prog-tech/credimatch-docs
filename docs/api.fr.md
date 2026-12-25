@@ -97,6 +97,7 @@ Content-Type: application/json
   en vigueur à la date de test.
 - Par banque, vous pouvez choisir avec `tarief` une `formule`, les `voorwaardenUit` que vous désactivez, et un palier `commercieel`. Les codes
   figurent dans la réponse, sous `formules`, `voorwaarden` et `commercieel`.
+- **Une durée peut être une partie d'année :** `17.5` correspond à 210 mois. Les banques publient en années entières ; un résultat positif devient donc alors une appréciation humaine. Si la durée ne compte pas un nombre entier de mois, comme `17.3`, le dossier n'est pas entièrement vérifié. `looptijdJaren` dans une réponse peut donc aussi être un nombre décimal.
 - **Une tranche peut tout ce que le dossier peut :** `schijf_looptijd_jaren`, `schijf_rentetype`, `schijf_aflossing`, `schijf_rentevoet` et `schijf_maximale_rentevoet`. Vide signifie : comme dans le dossier. Par tranche, vous choisissez la formule avec `tarief.formulesPerSchijf`, dans l'ordre des tranches ; `null` à une place équivaut à ce que dit `formule`, ou à ce qui correspond au type de taux.
 
 ### La réponse

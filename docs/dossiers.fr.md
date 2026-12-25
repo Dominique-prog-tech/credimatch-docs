@@ -206,7 +206,7 @@ signifie « pas de crédit-pont ».
 2. Cliquez sur **Reprendre dans le dossier**. Le total arrive dans le champ *frais d'acquisition*, et vous pouvez encore le modifier ensuite.
 3. Si le montant du dossier diffère de l'estimation, l'écran l'indique.
 
-Pour des travaux ou un refinancement, vous ne voyez que les frais du crédit. Pour une construction neuve, un terrain, plusieurs biens achetés, un mandat hypothécaire ou un bien à l'étranger, il n'y a pas d'estimation : l'écran explique pourquoi, et vous saisissez les frais vous-même.
+Pour des travaux ou un refinancement, vous ne voyez que les frais du crédit. Pour une construction neuve, un terrain (à bâtir ou non), plusieurs biens achetés, un mandat hypothécaire ou un bien à l'étranger, il n'y a pas d'estimation : l'écran explique pourquoi, et vous saisissez les frais vous-même.
 
 !!! note "Une estimation, pas un décompte"
     Le notaire établit le décompte. Les réductions comme la reportabilité n'y sont pas comprises. Le résultat des banques ne dépend presque jamais de ce montant.
@@ -316,7 +316,7 @@ Cliquez à droite dans le dossier sur **Exporter le dossier**, puis sur **Télé
 
 | Dans le zip | Ce que c'est |
 |---|---|
-| `overzicht.pdf` | Le dossier à lire : les données par étape, les demandeurs, les adresses des biens, les simulations enregistrées et la liste des documents |
+| `overzicht.pdf` | Le dossier à lire : les données par étape, les demandeurs, les adresses des biens, les simulations enregistrées (chaque tranche sur sa propre ligne) et la liste des documents. Pour chaque document figurent la description et le type, et pour un document provenant d'un autre logiciel, aussi ce logiciel |
 | `gegevens.json` | Les mêmes données pour un autre logiciel, avec aussi tout ce que chaque simulation a reçu et donné |
 | `documenten/` | Les fichiers chargés |
 | `documenten/verwijderd/` | Les documents que vous avez supprimés, car ils sont encore conservés |
@@ -381,7 +381,8 @@ Vérifiez ensuite sous l'étape si tout est enregistré.
 
 1. Ouvrez l'étape **7. Pré-scoring**.
 2. Vérifiez le **Montant** et la **Durée (années)**. Ils reprennent le crédit demandé et la durée du dossier ; vous
-   pouvez vérifier un autre montant ou une autre durée. Si le dossier compte plusieurs tranches, il y a une ligne par tranche.
+   pouvez vérifier un autre montant ou une autre durée. Si le dossier compte plusieurs tranches, il y a une ligne par tranche. Une durée avec une demi-année est
+   possible, par exemple 17,5 (voir [Une durée qui n'est pas un nombre entier d'années](#une-duree-qui-nest-pas-un-nombre-entier-dannees)).
 3. Choisissez éventuellement une autre **Date de test**, ou une autre variante pour une banque. Chez EB Lease, c'est par exemple
    **destination mobilière**, pour un crédit hypothécaire à destination mobilière, et chez BNP Paribas Fortis **All-in Plan**, pour un premier achat avec
    une quotité supérieure à 100 %. Si la variante ne correspond pas au dossier, la carte indique laquelle convient.
@@ -401,7 +402,8 @@ Chaque banque reçoit une carte ; les banques figurent côte à côte, pour que 
 - s'il manque des données, la liste **Ces données manquent**, chaque donnée une seule fois, avec un bouton **vers
   l'étape …** qui ouvre la bonne étape. S'il y en a beaucoup, vous voyez les six premières ; les autres s'ouvrent avec
   **Afficher les … autres** ;
-- **Ce qui pèse sur le résultat** : cliquez dessus pour voir les règles qui pèsent sur le résultat, avec la raison.
+- **Ce qui pèse sur le résultat** : cliquez dessus pour voir les règles qui pèsent sur le résultat, avec la raison. Si un dossier dépasse à peine une limite, la phrase montre plus de
+  chiffres après la virgule, pour que vous voyiez la différence. Pour une limite sur la quotité figure aussi le montant qui reste possible.
 
 | Résultat | Ce que cela signifie |
 |---|---|
@@ -415,6 +417,14 @@ Le calcul n'enregistre rien et ne modifie pas le dossier. Un pré-scoring est un
 
 Si le dossier contient quelque chose dont les règles d'une banque ne disent rien, CrediMatch donne pour cette banque **appréciation humaine**, jamais un résultat positif. Cela vaut pour un
 crédit-pont, un bien loué entièrement, un règlement collectif de dettes encore en cours, des fonds propres empruntés, des risques spéciaux et un bien situé hors de Belgique.
+
+### Une durée qui n'est pas un nombre entier d'années
+
+Vous pouvez saisir une durée avec une partie d'année, par exemple **17,5**. CrediMatch calcule alors avec 210 mois, chez chaque banque et dans chaque tranche. Les banques
+publient leurs durées en années entières. C'est pourquoi un dossier qui serait positif reçoit **appréciation humaine**, avec la question de vérifier auprès de la banque si c'est possible.
+
+Si votre durée ne compte pas un nombre entier de mois, comme 17,3 ans, le dossier n'est **pas entièrement vérifié**. Deux chiffres après la virgule suffisent : pour 17 ans et
+4 mois, saisissez 17,33.
 
 ### Un crédit en plusieurs tranches
 
@@ -514,8 +524,12 @@ et qui introduit la demande. Vous complétez cela ici :
 
 Sur la carte d'EB Lease à l'étape **Pré-scoring** figure **Pour la demande de crédit : encore … données**. Cliquez dessus : vous voyez ce
 que le formulaire demande encore, avec un bouton **vers l'étape 2** ou un lien **sous Bureaux**. Si tout est complété, vous lisez **Pour la
-demande de crédit : tout est complété**. Rien de tout cela n'est obligatoire : ce qui reste vide figure comme ligne vide sur la demande, et
+demande de crédit : tout ce que CrediMatch peut compléter est complété**. Rien de tout cela n'est obligatoire : ce qui reste vide figure comme ligne vide sur la demande, et
 le client le complète à la main.
+
+En dessous figure **Sur la feuille même, à la main** : ce que le formulaire demande et que CrediMatch ne sait pas. C'est toujours la case de l'autorisation, le lieu et la
+date, et les signatures. Selon le dossier peuvent s'y ajouter : la date d'achat ou de construction d'un bien, les inscriptions hypothécaires, les revenus locatifs, la pension
+alimentaire et le loyer.
 
 L'adresse d'un bien figure à *Gelegen in*, avec le pays si le bien ne se trouve pas en Belgique. Le formulaire ne la demande que pour un
 bien que le client possède déjà : le bien à vendre, un autre bien en garantie, et pour des travaux, une rénovation ou un refinancement
@@ -535,23 +549,29 @@ demande alors pas son adresse.
 
 Sur la demande figurent :
 
-- le montant, la durée et la formule de la simulation, avec l'objet du crédit. Le taux n'y figure pas : c'est la banque qui le fixe. Le
+- le montant, la durée et la formule de la simulation, avec l'objet du crédit. Avec plusieurs tranches, ils y figurent par tranche, et un crédit-pont y figure
+  séparément. Le taux n'y figure pas : c'est la banque qui le fixe. Le
   numéro du prospectus et la date de la liste des tarifs proviennent du tarif avec lequel la simulation a calculé. Si CrediMatch ne
   retrouve plus ce tarif, ils restent ouverts et la fenêtre le signale ;
-- les demandeurs, leur ménage, leurs revenus et charges, et les biens, du dossier tel qu'il est à ce moment ;
+- les demandeurs, leur ménage, leurs revenus et charges, et les biens, du dossier tel qu'il est à ce moment. Pour le bien à vendre figure *wordt verkocht* (sera vendu),
+  avec la banque et le solde de l'hypothèque ;
+- la case de l'autorisation à la banque, vide : le client la coche lui-même ;
 - les données de votre bureau, et une place pour la signature de chaque demandeur.
 
 La demande est en néerlandais : EB Lease ne fournit son formulaire qu'en néerlandais. Le nom du fichier contient la banque, le numéro du
 dossier et la date, pas le nom du client.
 
-Le numéro de registre national et le numéro de compte ont un chiffre de contrôle. Si l'un d'eux n'est pas correct, la fenêtre indique pour
-quel demandeur et n'établit pas la demande. Un numéro bis est accepté. Le numéro de carte d'identité n'est pas contrôlé, car une carte
+Le numéro de registre national et le numéro de compte ont un chiffre de contrôle. Si l'un d'eux n'est pas correct, le message figure près de ce
+champ et CrediMatch n'établit pas la demande. Un numéro bis est accepté. Le numéro de carte d'identité n'est pas contrôlé, car une carte
 étrangère a une autre forme.
+
+**Corriger quelque chose ?** Fermez l'aperçu. Vous revenez dans la fenêtre, et les numéros y sont encore. Adaptez ce qu'il faut et cliquez à nouveau sur **Établir la demande**.
 
 ### Ce que CrediMatch ne conserve pas
 
 CrediMatch ne conserve pas la demande, ni les numéros de registre national, de carte d'identité et de compte. Ils figurent uniquement dans
-le pdf que vous téléchargez. Si vous fermez la fenêtre, ils disparaissent ; pour une nouvelle demande, vous les saisissez à nouveau. Ils ne
+le pdf que vous téléchargez. Si vous fermez la fenêtre, ils disparaissent ; pour une nouvelle demande, vous les saisissez à nouveau. Si la fenêtre contient des numéros avec
+lesquels vous n'avez pas encore établi de demande, CrediMatch vous demande d'abord si vous voulez vraiment fermer. Ils ne
 figurent pas non plus dans un [export](#exporter-un-dossier) du dossier.
 
 CrediMatch note bien que vous avez établi une demande, pour quelle banque et pour quel dossier, mais sans les numéros.

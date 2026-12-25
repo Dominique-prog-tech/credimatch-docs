@@ -203,7 +203,7 @@ In stap 5 raamt CrediMatch de aankoopkosten volgens de tarieven van de notarisse
 2. Klik op **Overnemen in het dossier**. Het totaal komt in het veld *aankoopkosten*, en u kan het daarna nog wijzigen.
 3. Wijkt het bedrag in het dossier af van de raming, dan zegt het scherm dat.
 
-Bij werken of een herfinanciering ziet u enkel de kosten van het krediet. Bij nieuwbouw, grond, meerdere gekochte panden, een hypothecair mandaat of een pand in het buitenland is er geen raming: het scherm zegt waarom, en u vult de kosten zelf in.
+Bij werken of een herfinanciering ziet u enkel de kosten van het krediet. Bij nieuwbouw, grond (ook bouwgrond), meerdere gekochte panden, een hypothecair mandaat of een pand in het buitenland is er geen raming: het scherm zegt waarom, en u vult de kosten zelf in.
 
 !!! note "Een raming, geen afrekening"
     De notaris maakt de afrekening. Verminderingen zoals de meeneembaarheid zitten er niet in. Het oordeel van de banken hangt bijna nooit van dit bedrag af.
@@ -328,7 +328,7 @@ Klik rechts in het dossier op **Dossier exporteren** en daarna op **Downloaden**
 
 | In de zip | Wat het is |
 |---|---|
-| `overzicht.pdf` | Het dossier om te lezen: de gegevens per stap, de aanvragers, de adressen van de panden, de bewaarde simulaties en de lijst van documenten |
+| `overzicht.pdf` | Het dossier om te lezen: de gegevens per stap, de aanvragers, de adressen van de panden, de bewaarde simulaties (met elke schijf op een eigen regel) en de lijst van documenten. Bij elk document staan de omschrijving en de soort, en bij een document uit een ander programma ook welk programma |
 | `gegevens.json` | Dezelfde gegevens voor een ander programma, met ook alles wat elke simulatie kreeg en gaf |
 | `documenten/` | De opgeladen bestanden |
 | `documenten/verwijderd/` | De documenten die u verwijderde, want ook die worden nog bewaard |
@@ -376,7 +376,8 @@ Wat blijft staan, bevat geen gegevens over de betrokkene: in het actielogboek st
 
 1. Open de stap **7. Prescoring**.
 2. Kijk het **Bedrag** en de **Looptijd (jaren)** na. Ze staan op het gevraagde krediet en de looptijd van het dossier; u kunt
-   een ander bedrag of een andere looptijd toetsen. Heeft het dossier meerdere schijven, dan staat er een rij per schijf.
+   een ander bedrag of een andere looptijd toetsen. Heeft het dossier meerdere schijven, dan staat er een rij per schijf. Een looptijd met een half jaar mag,
+   bijvoorbeeld 17,5 (zie [Een looptijd die geen heel aantal jaren is](#een-looptijd-die-geen-heel-aantal-jaren-is)).
 3. Kies eventueel een andere **Toetsdatum**, of bij een bank een andere variant. Bij EB Lease is dat bijvoorbeeld **roerende bestemming**, voor een
    hypothecair krediet met roerende bestemming, en bij BNP Paribas Fortis **All-in Plan**, voor een eerste aankoop met een quotiteit boven 100 %. Past de
    variant niet bij het dossier, dan zegt de kaart welke wel.
@@ -393,7 +394,8 @@ Per bank krijgt u een kaart; de banken staan naast elkaar, zodat u ze kunt verge
 - de **rente** van die bank, met de maandlast en uw keuzes (zie [De rente per bank](#de-rente-per-bank));
 - ontbreken er gegevens, dan de lijst **Deze gegevens ontbreken**, met elk gegeven één keer en een knop **naar stap …**
   die de juiste stap opent. Zijn het er veel, dan ziet u de eerste zes; de andere opent u met **Toon de … andere**;
-- **Wat weegt op het oordeel**: klik erop om de regels te zien die op het oordeel wegen, met de reden.
+- **Wat weegt op het oordeel**: klik erop om de regels te zien die op het oordeel wegen, met de reden. Ligt een dossier maar net over een grens, dan toont de zin meer
+  cijfers na de komma, zodat u het verschil ziet. Bij een grens op de quotiteit staat ook welk bedrag nog wel kan.
 
 | Oordeel | Wat het betekent |
 |---|---|
@@ -407,6 +409,14 @@ Rekenen bewaart niets en wijzigt het dossier niet. Een prescoring is een indicat
 
 Staat er iets in het dossier waar de regels van een bank niets over zeggen, dan geeft CrediMatch bij die bank **menselijk oordeel**, nooit een positief oordeel. Dat geldt voor een
 overbruggingskrediet, een pand dat volledig verhuurd wordt, een collectieve schuldenregeling die nog loopt, geleende eigen middelen, speciale risico's en een pand buiten België.
+
+### Een looptijd die geen heel aantal jaren is
+
+U kunt een looptijd met een deel van een jaar invullen, bijvoorbeeld **17,5**. CrediMatch rekent dan met 210 maanden, bij elke bank en in elke schijf. De banken publiceren
+hun looptijden in hele jaren. Daarom wordt een dossier dat anders positief is, **menselijk oordeel**, met de vraag om bij de bank na te gaan of het kan.
+
+Telt uw looptijd geen heel aantal maanden, zoals 17,3 jaar, dan is het dossier **niet volledig getoetst**. Twee cijfers na de komma volstaan: voor 17 jaar en 4 maanden typt
+u 17,33.
 
 ### Een krediet in meerdere schijven
 
@@ -503,8 +513,11 @@ panden, en wie de aanvraag doet. U vult dat hier in:
 | **Organisatie** > **Kantoren**, bij het kantoor van het dossier | het inschrijvingsnummer bij de FSMA, het ondernemingsnummer en het adres (zie [Kantoren](kantoren.md#een-kantoor-aanmaken-of-wijzigen)) |
 
 Op de kaart van EB Lease in de stap **Prescoring** staat **Voor de kredietaanvraag: nog … gegevens**. Klik erop: u ziet wat het formulier
-nog vraagt, met een knop **naar stap 2** of een link **bij Kantoren**. Is alles ingevuld, dan staat er **Voor de kredietaanvraag: alles is
-ingevuld**. Niets daarvan is verplicht: wat leeg blijft, komt als een lege lijn op de aanvraag, en de klant vult het met de hand in.
+nog vraagt, met een knop **naar stap 2** of een link **bij Kantoren**. Is alles ingevuld, dan staat er **Voor de kredietaanvraag: alles
+wat CrediMatch kan invullen, is ingevuld**. Niets daarvan is verplicht: wat leeg blijft, komt als een lege lijn op de aanvraag, en de klant vult het met de hand in.
+
+Daaronder staat **Op het blad zelf, met de hand**: wat het formulier vraagt en CrediMatch niet weet. Dat is altijd het vakje bij de toestemming, plaats en datum, en de
+handtekeningen. Daar kan bij komen, naargelang het dossier: wanneer een pand gekocht of gebouwd is, de hypothecaire inschrijvingen, de huurinkomsten, alimentatie en de huishuur.
 
 Het adres van een pand komt bij *Gelegen in*, met het land erbij als het pand niet in België ligt. Het formulier vraagt het enkel voor een pand
 dat de klant al bezit: het te verkopen pand, een ander pand in waarborg, en bij werken, een verbouwing of een herfinanciering ook het
@@ -524,23 +537,29 @@ adres dan ook niet.
 
 Op de aanvraag staan:
 
-- het bedrag, de looptijd en de formule uit de simulatie, met het doel van het krediet. De rente staat er niet op: die bepaalt de bank.
+- het bedrag, de looptijd en de formule uit de simulatie, met het doel van het krediet. Bij meerdere schijven staan ze er per schijf op, en een overbruggingskrediet
+  staat er apart bij. De rente staat er niet op: die bepaalt de bank.
   Het nummer van de prospectus en de datum van de tarieflijst komen uit het tarief waarmee de simulatie rekende. Vindt CrediMatch dat
   tarief niet meer terug, dan blijven ze open en zegt het venster dat;
-- de aanvragers, hun gezin, hun inkomsten en lasten, en de panden, uit het dossier zoals het op dat moment is;
+- de aanvragers, hun gezin, hun inkomsten en lasten, en de panden, uit het dossier zoals het op dat moment is. Bij het te verkopen pand staat *wordt verkocht*, met de
+  bank en het saldo van de hypotheek;
+- het vakje bij de toestemming aan de bank, leeg: de klant kruist het zelf aan;
 - de gegevens van uw kantoor, en een plaats voor de handtekening van elke aanvrager.
 
 De aanvraag is in het Nederlands: EB Lease levert haar formulier enkel in het Nederlands. De naam van het bestand bevat de bank, het
 dossiernummer en de datum, niet de naam van de klant.
 
-Het rijksregisternummer en het rekeningnummer hebben een controlegetal. Klopt er een niet, dan zegt het venster bij welke aanvrager, en
-maakt het de aanvraag niet op. Een bisnummer mag. Het identiteitskaartnummer wordt niet nagekeken, want een buitenlandse kaart heeft een
+Het rijksregisternummer en het rekeningnummer hebben een controlegetal. Klopt er een niet, dan staat de melding bij dat veld, en
+maakt CrediMatch de aanvraag niet op. Een bisnummer mag. Het identiteitskaartnummer wordt niet nagekeken, want een buitenlandse kaart heeft een
 andere vorm.
+
+**Iets verbeteren?** Sluit het voorbeeld. U staat weer in het venster, met de nummers er nog in. Pas aan wat nodig is en klik opnieuw op **Aanvraag opmaken**.
 
 ### Wat CrediMatch niet bewaart
 
 CrediMatch bewaart de aanvraag niet, en ook het rijksregister-, identiteitskaart- en rekeningnummer niet. Ze staan enkel in de pdf die u
-downloadt. Sluit u het venster, dan zijn ze weg; voor een nieuwe aanvraag typt u ze opnieuw. Ze staan ook niet in een
+downloadt. Sluit u het venster, dan zijn ze weg; voor een nieuwe aanvraag typt u ze opnieuw. Staan er nummers in waarmee u nog geen aanvraag opmaakte, dan vraagt
+CrediMatch eerst of u toch wilt sluiten. Ze staan ook niet in een
 [export](#een-dossier-exporteren) van het dossier.
 
 CrediMatch noteert wel dat u een aanvraag opmaakte, voor welke bank en bij welk dossier, maar zonder de nummers.

@@ -37,6 +37,9 @@ paramètres** (voir [Rôles & droits](rollen.md)).
 1. Cochez les compagnies avec lesquelles votre organisation travaille, et décochez celles que vous n'utilisez pas.
 2. Cliquez sur **Enregistrer**.
 
+Si quelqu'un d'autre a entre-temps enregistré une modification sur cet écran, CrediMatch n'enregistre pas la vôtre. Rechargez la page pour voir la nouvelle situation, puis
+modifiez à nouveau ce que vous vouliez modifier. Vous n'annulez ainsi pas sans le savoir ce qu'un autre a choisi.
+
 ## La réduction commerciale
 
 Pour chaque banque dont un tarif est en vigueur aujourd'hui, une ligne propose deux choix :

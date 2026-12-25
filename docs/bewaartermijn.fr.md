@@ -22,6 +22,8 @@ Dans le menu, sous **Organisation**, cliquez sur **Durée de conservation**. Tou
 
 Saisissez un nombre de mois et cliquez sur **Enregistrer**. La colonne **Ce qui s'applique** affiche ce qui vaut alors. Vous ne voyez que les bureaux que vous pouvez voir.
 
+Si quelqu'un d'autre a entre-temps enregistré une durée, CrediMatch vous demande de recharger la page, pour que vous ne l'annuliez pas sans le savoir.
+
 ## À partir de quand la durée compte
 
 La durée compte à partir de la dernière activité sur le dossier, soit la plus récente de ces trois :
